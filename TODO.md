@@ -1,0 +1,26 @@
+# TODO
+
+- [x] Browse categories and recommended professionals
+  - Acceptance criteria: Users can browse the 15 service categories, view recommended professionals with ratings, locations, and prices, and select categories/professionals in the supplied prototype.
+- [x] Search, sort, and AI-match demonstration
+  - Acceptance criteria: Users can search and sort professionals, including the AI-match demonstration.
+- [x] Professional details and booking flow
+  - Acceptance criteria: Users can view professional details and start a service booking.
+- [x] Prototype checkout payment selection
+  - Acceptance criteria: Users can choose a payment method in the prototype checkout flow.
+- [x] Bookings and status
+  - Acceptance criteria: Users can view bookings and follow their status.
+- [x] Profile and sign-in demonstration
+  - Acceptance criteria: Users can use profile and sign-in demonstration screens.
+- [x] PIN-protected admin prototype
+  - Acceptance criteria: Users can access the PIN-protected admin prototype for dashboard, category, professional, booking, and payment views.
+- [x] Reference-inspired full-bleed UI
+  - Acceptance criteria: Preserve the supplied Service Buddy AI screen styling and hierarchy, including the internal status strip, orange/navy diagonal header, dark hero with orange-first headline, colorful category tiles, professional cards, and navy bottom navigation; remove only the physical phone bezel.
+- [x] Responsive mobile UX and safe areas
+  - Acceptance criteria: Interactive buttons have at least 44px touch height; category and sort strips use contained horizontal scrolling; pro and category text can wrap safely; bottom navigation and overlays respect safe-area insets; the viewport allows pinch-zoom; reduced-motion preferences are honored; horizontal page overflow is clipped; the admin control does not overlap the status strip or brand; the bottom navigation reserves layout space instead of obscuring home content; the outer page stays viewport-bounded while the home content scrolls inside its pane; and home-pane scrolling is smooth unless reduced motion is requested.
+- [x] Scrolling categories and responsive hero
+  - Acceptance criteria: The hero scales its text, spacing, and robot illustration for narrow mobile screens and wider layouts; the Categories heading and strip scroll with the other home content instead of remaining sticky.
+- [x] Full-bleed page without phone mockup
+  - Acceptance criteria: The interface fills the browser page without the phone bezel or rounded device frame.
+- [x] Static site deployment
+  - Acceptance criteria: Serve the supplied self-contained `index.html` as the website root without introducing a backend or changing its Philippines marketplace interactions.

@@ -1,0 +1,2698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Service Buddy AI — Philippines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+  <style>
+    :root {
+      --orange: #FF6B00;
+      --orange-btn: #FF7A1A;
+      --navy: #0A1B36;
+      --navy-card: #0D2244;
+      --bg: #F8F9FB;
+      --text: #1A1F2E;
+      --muted: #6B7280;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      min-height: 100dvh;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    .phone {
+      width: 100%;
+      min-height: 100dvh;
+      height: 100dvh;
+      background: var(--bg);
+      border-radius: 0;
+      padding: 0;
+      box-shadow: none;
+      position: relative;
+    }
+    .phone-inner {
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      border-radius: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .app-header {
+      background: linear-gradient(105deg, #FF6B00 0%, #FF8A1A 52%, #0A1B36 52.1%);
+      padding: 4px 16px 18px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; }
+    .brand-icon {
+      width: 38px; height: 38px; background: #fff; border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand-icon svg { width: 26px; height: 26px; }
+    .brand-text { line-height: 1.15; }
+    .brand-text .name { font-size: 16.5px; font-weight: 800; letter-spacing: -0.4px; }
+    .brand-text .sub { font-size: 11px; font-weight: 500; opacity: 0.92; }
+    .header-actions { display: flex; gap: 10px; }
+    .h-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(255,255,255,0.18); border: none; color: #fff;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .h-btn svg { width: 17px; height: 17px; }
+    .hero {
+      background: var(--navy-card);
+      border-radius: 18px;
+      max-width: 1200px;
+      min-height: 180px;
+      margin: 0 auto;
+      padding: clamp(20px, 3vw, 32px);
+      display: flex; gap: 6px;
+      align-items: center;
+      position: relative; overflow: hidden;
+      box-shadow: 0 12px 28px rgba(10,27,54,0.4);
+    }
+    .hero-pattern {
+      position: absolute; inset: 0; opacity: 0.07;
+      background-image: radial-gradient(circle at 20% 30%, #fff 1.5px, transparent 1.5px),
+                        radial-gradient(circle at 70% 60%, #fff 1px, transparent 1px);
+      background-size: 40px 40px, 28px 28px;
+    }
+    .hero-left { flex: 1; z-index: 1; min-width: 0; }
+    .hero h1 {
+      font-size: clamp(23px, 3vw, 34px); font-weight: 800; line-height: 1.18;
+      letter-spacing: -0.5px; margin-bottom: 5px;
+    }
+    .hero h1 .orange { color: #FF7A1A; }
+    .hero .tags {
+      font-size: 10.5px; color: #94A3B8; margin-bottom: 13px;
+      letter-spacing: 0.15px; font-weight: 500;
+    }
+    .btn-ai {
+      background: #FF7A1A; color: #fff; border: none;
+      padding: 10px 15px; border-radius: 11px;
+      font-weight: 700; font-size: 13px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+      box-shadow: 0 4px 14px rgba(255,122,26,0.45);
+    }
+    .btn-ai:active { transform: scale(0.97); }
+    .hero-robot {
+      width: 92px; flex-shrink: 0;
+      display: flex; align-items: flex-end; justify-content: center;
+      z-index: 1; padding-bottom: 2px;
+    }
+    .robot { width: 82px; position: relative; }
+    @media (max-width: 600px) {
+      .hero {
+        min-height: 0;
+        gap: 4px;
+        padding: 16px 14px;
+      }
+      .hero h1 {
+        font-size: clamp(20px, 6vw, 25px);
+        letter-spacing: -0.4px;
+      }
+      .hero .tags {
+        max-width: 30ch;
+        font-size: 10px;
+        line-height: 1.4;
+        margin-bottom: 10px;
+      }
+      .hero-robot {
+        width: clamp(62px, 20vw, 76px);
+        align-items: center;
+      }
+      .robot {
+        transform: scale(0.84);
+        transform-origin: bottom center;
+      }
+      .hero .btn-ai {
+        padding: 9px 11px;
+        font-size: 12px;
+      }
+    }
+    @media (max-width: 360px) {
+      .hero { padding: 14px 11px; }
+      .hero-robot { width: 58px; }
+      .robot { transform: scale(0.72); }
+      .hero h1 { font-size: 20px; }
+      .hero .tags { font-size: 9.5px; }
+    }
+    .robot-head {
+      width: 58px; height: 42px;
+      background: linear-gradient(160deg, #FF9B3D, #FF6B00);
+      border-radius: 16px 16px 10px 10px;
+      margin: 0 auto 3px; position: relative;
+      box-shadow: 0 4px 12px rgba(255,107,0,0.35);
+    }
+    .robot-antenna {
+      position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+      width: 4px; height: 10px; background: #FF8C20; border-radius: 2px;
+    }
+    .robot-antenna::after {
+      content: ''; position: absolute; top: -5px; left: 50%; transform: translateX(-50%);
+      width: 8px; height: 8px; background: #00E5FF; border-radius: 50%;
+      box-shadow: 0 0 8px #00E5FF;
+    }
+    .robot-face {
+      position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+      width: 36px; height: 18px; background: #0A1B36; border-radius: 6px;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+    }
+    .robot-eye {
+      width: 7px; height: 7px; background: #00E8FF; border-radius: 50%;
+      box-shadow: 0 0 5px #00E8FF;
+    }
+    .robot-body {
+      width: 64px; height: 38px;
+      background: linear-gradient(160deg, #FF8C20, #E55A00);
+      border-radius: 12px; margin: 0 auto; position: relative;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 16px rgba(255,107,0,0.3);
+    }
+    .robot-clip {
+      width: 22px; height: 26px; background: #fff; border-radius: 3px;
+      position: relative; box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    }
+    .robot-clip::before {
+      content: ''; position: absolute; top: 3px; left: 3px; right: 3px;
+      height: 2px; background: #CBD5E1;
+      box-shadow: 0 4px 0 #CBD5E1, 0 8px 0 #CBD5E1, 0 12px 0 #CBD5E1;
+    }
+    .robot-arm {
+      position: absolute; width: 13px; height: 20px; background: #FF9B3D;
+      border-radius: 5px; top: 2px;
+    }
+    .robot-arm.l { left: -9px; transform: rotate(18deg); }
+    .robot-arm.r { right: -9px; transform: rotate(-12deg); }
+    .sparkle { position: absolute; color: #fff; font-size: 10px; opacity: 0.8; }
+    .sparkle.s1 { top: -4px; right: 4px; }
+    .sparkle.s2 { top: 18px; right: -2px; font-size: 8px; }
+    .content {
+      flex: 1; width: 100%; max-width: 1232px; margin: 0 auto;
+      overflow-y: auto; padding: 16px 16px 90px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .content::-webkit-scrollbar { display: none; }
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px;
+    }
+    .sec-head h2 { font-size: 15.5px; font-weight: 700; color: var(--text); }
+    .category-sticky {
+      position: static;
+      background: var(--bg);
+      margin: -16px -16px 18px;
+      padding: 12px 16px 0;
+    }
+    .category-sticky .sec-head { margin-bottom: 10px; }
+    .see-all {
+      color: var(--orange); font-size: 13px; font-weight: 600;
+      background: none; border: none; cursor: pointer;
+    }
+    /* Categories – horizontal scroll for 15 items */
+    .cats-scroll {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .cats-scroll::-webkit-scrollbar { display: none; }
+    .cat {
+      background: #fff; border-radius: 14px; padding: 11px 6px 10px;
+      text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      cursor: pointer; border: 2px solid transparent;
+      transition: transform 0.12s, border-color 0.12s;
+      min-width: 76px; flex-shrink: 0;
+    }
+    .cat:active { transform: scale(0.96); }
+    .cat.active { border-color: var(--orange); }
+    .cat-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      margin: 0 auto 6px; display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .cat.yellow .cat-icon { background: #FEF3C7; }
+    .cat.blue .cat-icon { background: #DBEAFE; }
+    .cat.purple .cat-icon { background: #EDE9FE; }
+    .cat.pink .cat-icon { background: #FCE7F3; }
+    .cat.green .cat-icon { background: #D1FAE5; }
+    .cat.cyan .cat-icon { background: #CFFAFE; }
+    .cat.amber .cat-icon { background: #FEF3C7; }
+    .cat.rose .cat-icon { background: #FFE4E6; }
+    .cat.indigo .cat-icon { background: #E0E7FF; }
+    .cat.teal .cat-icon { background: #CCFBF1; }
+    .cat.lime .cat-icon { background: #ECFCCB; }
+    .cat.fuchsia .cat-icon { background: #FAE8FF; }
+    .cat.sky .cat-icon { background: #E0F2FE; }
+    .cat.orange .cat-icon { background: #FFEDD5; }
+    .cat.slate .cat-icon { background: #F1F5F9; }
+    .cat span { font-size: 10.5px; font-weight: 600; color: var(--text); display: block; line-height: 1.2; }
+    .pro-list { display: flex; flex-direction: column; gap: 11px; }
+    .pro-card {
+      background: #fff; border-radius: 14px; padding: 13px 12px;
+      display: flex; gap: 11px; box-shadow: 0 2px 12px rgba(0,0,0,0.055);
+      cursor: pointer; transition: transform 0.12s; align-items: flex-start;
+    }
+    .pro-card:active { transform: scale(0.985); }
+    .avatar-wrap { position: relative; flex-shrink: 0; }
+    .avatar {
+      width: 52px; height: 52px; border-radius: 13px;
+      object-fit: cover; background: #E5E7EB; display: block;
+    }
+    .badge-check {
+      position: absolute; bottom: -3px; right: -3px;
+      width: 17px; height: 17px; background: #3B82F6; border-radius: 50%;
+      border: 2px solid #fff; display: flex; align-items: center; justify-content: center;
+    }
+    .badge-check svg { width: 9px; height: 9px; color: #fff; }
+    .pro-mid { flex: 1; min-width: 0; padding-top: 1px; }
+    .pro-name {
+      font-size: 13.5px; font-weight: 700; color: var(--text);
+      margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .pro-name .role { font-weight: 500; color: var(--muted); }
+    .pro-rating {
+      font-size: 11.5px; color: var(--muted); margin-bottom: 3px;
+      display: flex; align-items: center; gap: 3px; flex-wrap: wrap;
+    }
+    .star { color: #F59E0B; font-size: 12px; }
+    .pro-loc { font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
+    .tags-row { display: flex; flex-wrap: wrap; gap: 4px; }
+    .tag {
+      font-size: 10px; font-weight: 600; padding: 2.5px 7px; border-radius: 5px;
+      background: #FFF7ED; color: #C2410C; white-space: nowrap;
+    }
+    .tag.blue { background: #EFF6FF; color: #1D4ED8; }
+    .tag.green { background: #ECFDF5; color: #047857; }
+    .pro-right { flex-shrink: 0; text-align: right; padding-top: 2px; }
+    .price-pill {
+      font-size: 13px; font-weight: 800; color: #FF6B00;
+      background: #FFF7ED; padding: 6px 9px; border-radius: 9px;
+      display: inline-block; white-space: nowrap;
+    }
+    .price-pill.blue { color: #1D4ED8; background: #EFF6FF; }
+    .powered {
+      text-align: center; font-size: 10px; color: #9CA3AF;
+      padding: 14px 0 6px; letter-spacing: 0.1px;
+    }
+    .bottom-nav {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 68px;
+      background: #fff; border-top: 1px solid #E5E7EB;
+      display: flex; justify-content: space-around; align-items: center;
+      padding-bottom: 6px; z-index: 20;
+    }
+    .nav-item {
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      background: none; border: none; color: #9CA3AF;
+      font-size: 10.5px; font-weight: 500; cursor: pointer; padding: 4px 10px;
+    }
+    .nav-item.active { color: var(--orange); }
+    .nav-item svg { width: 22px; height: 22px; }
+    .screen {
+      position: absolute; inset: 0; background: var(--bg);
+      z-index: 30; display: none; flex-direction: column; overflow: hidden;
+    }
+    .screen.active { display: flex; }
+    .screen-header {
+      background: #fff; padding: 14px 16px 12px;
+      display: flex; align-items: center; gap: 12px;
+      border-bottom: 1px solid #E5E7EB; flex-shrink: 0;
+    }
+    .back-btn {
+      width: 34px; height: 34px; border-radius: 50%; background: #F3F4F6;
+      border: none; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 17px; color: var(--text);
+    }
+    .screen-header h2 { font-size: 16.5px; font-weight: 700; flex: 1; }
+    .scroll-body {
+      flex: 1; overflow-y: auto; padding: 16px; padding-bottom: 100px;
+    }
+    .form-group { margin-bottom: 15px; }
+    .form-group label {
+      display: block; font-size: 12px; font-weight: 600;
+      color: var(--muted); margin-bottom: 6px;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 12px 14px; border: 1.5px solid #E5E7EB;
+      border-radius: 12px; font-size: 14px; font-family: inherit;
+      background: #fff; outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--orange);
+    }
+    .form-group textarea { resize: none; height: 78px; }
+    .card {
+      background: #fff; border-radius: 14px; padding: 15px;
+      margin-bottom: 14px; box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    }
+    .row {
+      display: flex; justify-content: space-between;
+      font-size: 13.5px; margin-bottom: 7px;
+    }
+    .row.total {
+      margin-top: 10px; padding-top: 10px; border-top: 1px dashed #E5E7EB;
+      font-weight: 700; font-size: 15.5px;
+    }
+    .row.total span:last-child { color: var(--orange); }
+    .pay-methods { display: flex; flex-direction: column; gap: 9px; }
+    .pay-opt {
+      background: #fff; border: 2px solid #E5E7EB; border-radius: 13px;
+      padding: 13px 14px; display: flex; align-items: center; gap: 12px;
+      cursor: pointer;
+    }
+    .pay-opt.selected { border-color: var(--orange); background: #FFF7ED; }
+    .pay-opt input { display: none; }
+    .pay-logo {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 11px; color: #fff; flex-shrink: 0;
+    }
+    .pay-logo.gcash { background: #007DFF; }
+    .pay-logo.maya { background: #00C853; }
+    .pay-logo.card { background: #1A1F2E; }
+    .pay-logo.cod { background: #6B7280; }
+    .pay-info strong { font-size: 13.5px; display: block; }
+    .pay-info span { font-size: 11.5px; color: var(--muted); }
+    .sticky-bar {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: #fff; padding: 14px 16px; border-top: 1px solid #E5E7EB; z-index: 10;
+    }
+    .btn-full {
+      width: 100%; padding: 14px; background: var(--orange); color: #fff;
+      border: none; border-radius: 13px; font-size: 15px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 4px 16px rgba(255,107,0,0.35);
+    }
+    .btn-full:active { background: #E55A00; }
+    .btn-full:disabled { opacity: 0.7; cursor: not-allowed; }
+    .success-body {
+      flex: 1; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; padding: 28px 24px; text-align: center;
+    }
+    .success-icon {
+      width: 76px; height: 76px; background: #ECFDF5; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 36px; margin-bottom: 18px; color: #10B981;
+    }
+    .success-body h2 { font-size: 21px; font-weight: 800; margin-bottom: 8px; }
+    .success-body p { color: var(--muted); font-size: 14px; line-height: 1.5; margin-bottom: 20px; }
+    .ref-box {
+      background: #F3F4F6; border-radius: 11px; padding: 11px 18px;
+      font-family: ui-monospace, monospace; font-size: 14.5px; font-weight: 600;
+      margin-bottom: 24px; letter-spacing: 0.5px;
+    }
+    .search-input {
+      width: 100%; padding: 12px 16px; border: none; border-radius: 13px;
+      background: #fff; font-size: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      outline: none; margin-bottom: 14px;
+    }
+    .profile-top {
+      background: linear-gradient(135deg, #FF6B00, #FF8A1A);
+      padding: 28px 20px 22px; color: #fff; text-align: center;
+    }
+    .profile-av {
+      width: 70px; height: 70px; border-radius: 50%; background: #fff;
+      margin: 0 auto 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 26px; color: var(--orange); font-weight: 800;
+      position: relative; overflow: hidden;
+    }
+    .google-btn {
+      width: 100%; padding: 13px 16px; background: #fff;
+      border: 1.5px solid #E5E7EB; border-radius: 12px;
+      font-size: 14px; font-weight: 600; color: #1A1F2E;
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .google-btn:active { background: #F9FAFB; }
+    .google-overlay {
+      position: absolute; inset: 0; background: rgba(0,0,0,0.45);
+      z-index: 60; display: none; align-items: flex-end; justify-content: center;
+    }
+    .google-overlay.active { display: flex; }
+    .admin-burger {
+      position: absolute; top: 14px; right: 96px; z-index: 25;
+      width: 34px; height: 34px; border-radius: 10px;
+      background: rgba(255,255,255,0.2); border: none; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 18px;
+    }
+    .admin-drawer { position: absolute; inset: 0; z-index: 80; display: none; }
+    .admin-drawer.active { display: block; }
+    .admin-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.4); }
+    .admin-panel {
+      position: absolute; top: 0; left: 0; bottom: 0; width: 82%; max-width: 300px;
+      background: #0A1B36; color: #fff; display: flex; flex-direction: column;
+      transform: translateX(-100%); transition: transform 0.28s ease;
+      box-shadow: 8px 0 30px rgba(0,0,0,0.3);
+    }
+    .admin-drawer.active .admin-panel { transform: translateX(0); }
+    .admin-panel-header {
+      padding: 20px 18px 16px; border-bottom: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .admin-panel-header strong { font-size: 15px; }
+    .admin-panel-header span { font-size: 11px; opacity: 0.7; display: block; }
+    .admin-nav { flex: 1; padding: 12px 0; overflow-y: auto; }
+    .admin-nav button {
+      width: 100%; text-align: left; padding: 13px 18px;
+      background: none; border: none; color: rgba(255,255,255,0.85);
+      font-size: 13.5px; font-weight: 500; cursor: pointer;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .admin-nav button:active, .admin-nav button.active {
+      background: rgba(255,107,0,0.25); color: #FF8A1A;
+    }
+    .admin-panel-footer {
+      padding: 14px 18px; border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 11px; opacity: 0.6;
+    }
+    .admin-screen {
+      position: absolute; inset: 0; background: #F8F9FB;
+      z-index: 70; display: none; flex-direction: column;
+    }
+    .admin-screen.active { display: flex; }
+    .admin-topbar {
+      background: #0A1B36; color: #fff; padding: 14px 16px;
+      display: flex; align-items: center; gap: 12px; flex-shrink: 0;
+    }
+    .admin-topbar h2 { font-size: 16px; font-weight: 700; flex: 1; }
+    .pin-screen {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 24px;
+      background: #0A1B36; color: #fff;
+    }
+    .pin-dots { display: flex; gap: 12px; margin: 20px 0 28px; }
+    .pin-dot {
+      width: 14px; height: 14px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.4); background: transparent;
+    }
+    .pin-dot.filled { background: #FF7A1A; border-color: #FF7A1A; }
+    .pin-pad {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      width: 100%; max-width: 260px;
+    }
+    .pin-key {
+      height: 56px; border-radius: 50%; border: none;
+      background: rgba(255,255,255,0.1); color: #fff;
+      font-size: 22px; font-weight: 600; cursor: pointer;
+    }
+    .pin-key:active { background: rgba(255,255,255,0.22); }
+    .pin-key.action { font-size: 14px; font-weight: 500; }
+    .pin-error { color: #FCA5A5; font-size: 13px; min-height: 20px; margin-top: 12px; }
+    .admin-body { flex: 1; overflow-y: auto; padding: 16px; }
+    .admin-stat-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;
+    }
+    .admin-stat {
+      background: #fff; border-radius: 12px; padding: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .admin-stat .num { font-size: 22px; font-weight: 800; color: #FF6B00; }
+    .admin-stat .label { font-size: 11px; color: #6B7280; margin-top: 2px; }
+    .admin-table {
+      background: #fff; border-radius: 12px; overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .admin-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 14px; border-bottom: 1px solid #F3F4F6; font-size: 13px;
+    }
+    .admin-row:last-child { border-bottom: none; }
+    .admin-row .muted { color: #6B7280; font-size: 11.5px; }
+    .admin-badge {
+      font-size: 10px; font-weight: 600; padding: 2px 7px;
+      border-radius: 5px; background: #ECFDF5; color: #047857;
+    }
+    .google-sheet {
+      background: #fff; width: 100%; border-radius: 20px 20px 0 0;
+      max-height: 70%; overflow: hidden; animation: slideUp 0.28s ease;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(40px); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .google-sheet-header {
+      display: flex; align-items: center; gap: 10px;
+      padding: 16px 18px; border-bottom: 1px solid #E5E7EB;
+      font-size: 15px; font-weight: 600; color: #1A1F2E;
+    }
+    .google-close {
+      margin-left: auto; background: none; border: none;
+      font-size: 18px; color: #6B7280; cursor: pointer; padding: 4px 8px;
+    }
+    .google-sheet-body { padding: 16px 18px 28px; }
+    .google-account {
+      display: flex; align-items: center; gap: 14px;
+      padding: 12px 10px; border-radius: 12px; cursor: pointer;
+    }
+    .google-account:active { background: #F3F4F6; }
+    .google-account img {
+      width: 42px; height: 42px; border-radius: 50%; object-fit: cover;
+    }
+    .google-account strong { display: block; font-size: 14px; color: #1A1F2E; }
+    .google-account span { font-size: 12px; color: #6B7280; }
+    .google-other {
+      width: 42px; height: 42px; border-radius: 50%; background: #F3F4F6;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; color: #6B7280;
+    }
+    .menu-list {
+      background: #fff; border-radius: 14px; margin: 14px 16px;
+      overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    }
+    .menu-item {
+      padding: 15px 16px; display: flex; align-items: center; gap: 12px;
+      border-bottom: 1px solid #F3F4F6; font-size: 14px; font-weight: 500; cursor: pointer;
+    }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-item .arrow { margin-left: auto; color: #9CA3AF; }
+    .toast {
+      position: absolute; top: 58px; left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      background: #1A1F2E; color: #fff; padding: 9px 16px; border-radius: 9px;
+      font-size: 12.5px; font-weight: 500; opacity: 0; transition: all 0.28s;
+      z-index: 100; pointer-events: none; white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .ai-overlay {
+      position: absolute; inset: 0; background: rgba(10,27,54,0.94);
+      z-index: 50; display: none; flex-direction: column; align-items: center;
+      justify-content: center; padding: 24px; color: #fff; text-align: center;
+    }
+    .ai-overlay.active { display: flex; }
+    .ai-spin {
+      width: 52px; height: 52px; border: 3px solid rgba(255,255,255,0.2);
+      border-top-color: #FF7A1A; border-radius: 50%;
+      animation: spin 0.75s linear infinite; margin-bottom: 18px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .ai-overlay h3 { font-size: 17px; margin-bottom: 6px; }
+    .ai-overlay p { font-size: 13px; opacity: 0.7; }
+    .booking-item {
+      background: #fff; border-radius: 13px; padding: 13px; margin-bottom: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05); display: flex; gap: 11px; align-items: center;
+      cursor: pointer;
+    }
+    .b-status {
+      font-size: 10.5px; font-weight: 600; padding: 3px 8px; border-radius: 5px;
+      background: #ECFDF5; color: #047857; white-space: nowrap;
+    }
+    .b-status.pending { background: #FEF3C7; color: #92400E; }
+    .b-status.enroute { background: #DBEAFE; color: #1D4ED8; }
+    .b-status.active { background: #E0E7FF; color: #4338CA; }
+    .b-status.done { background: #ECFDF5; color: #047857; }
+    .b-status.cancelled { background: #FEE2E2; color: #B91C1C; }
+    .timeline {
+      display: flex; flex-direction: column; gap: 0; margin: 16px 0;
+    }
+    .tl-step {
+      display: flex; gap: 12px; position: relative; padding-bottom: 18px;
+    }
+    .tl-step:last-child { padding-bottom: 0; }
+    .tl-dot {
+      width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+      background: #E5E7EB; color: #9CA3AF; font-size: 11px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; z-index: 1;
+    }
+    .tl-step.done .tl-dot { background: #10B981; color: #fff; }
+    .tl-step.current .tl-dot { background: #FF6B00; color: #fff; box-shadow: 0 0 0 4px rgba(255,107,0,0.2); }
+    .tl-line {
+      position: absolute; left: 10px; top: 22px; bottom: 0; width: 2px; background: #E5E7EB;
+    }
+    .tl-step:last-child .tl-line { display: none; }
+    .tl-step.done .tl-line { background: #10B981; }
+    .tl-label { font-size: 13px; font-weight: 600; color: #1A1F2E; }
+    .tl-sub { font-size: 11px; color: #6B7280; margin-top: 1px; }
+    .star-pick { display: flex; gap: 8px; justify-content: center; margin: 12px 0; }
+    .star-pick button {
+      background: none; border: none; font-size: 28px; cursor: pointer;
+      color: #D1D5DB; padding: 0;
+    }
+    .star-pick button.on { color: #F59E0B; }
+    .sort-bar {
+      display: flex; gap: 8px; margin-bottom: 12px; overflow-x: auto;
+    }
+    .sort-chip {
+      padding: 6px 12px; border-radius: 20px; border: 1.5px solid #E5E7EB;
+      background: #fff; font-size: 12px; font-weight: 600; color: #6B7280;
+      white-space: nowrap; cursor: pointer;
+    }
+    .sort-chip.active { border-color: #FF6B00; background: #FFF7ED; color: #C2410C; }
+    /* All categories grid */
+    .all-cats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .all-cat {
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px 8px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .all-cat.active { border-color: var(--orange); }
+    .all-cat .icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      margin: 0 auto 8px; display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .all-cat span { font-size: 11px; font-weight: 600; color: var(--text); line-height: 1.25; }
+    /* GCash mock */
+    .gcash-mock {
+      background: #007DFF;
+      border-radius: 16px;
+      padding: 20px;
+      color: #fff;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .gcash-mock .qr-wrap {
+      width: 148px; height: 148px;
+      background: #fff;
+      border-radius: 12px;
+      margin: 12px auto;
+      display: flex; align-items: center; justify-content: center;
+      padding: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .gcash-mock .qr-wrap canvas,
+    .gcash-mock .qr-wrap img {
+      width: 132px !important;
+      height: 132px !important;
+      border-radius: 4px;
+    }
+    .gcash-mock .amount { font-size: 28px; font-weight: 800; margin: 8px 0 4px; }
+    .gcash-mock .ref { font-size: 12px; opacity: 0.85; }
+    .gcash-mock .merchant { font-size: 11px; opacity: 0.75; margin-top: 2px; }
+
+    /* Mobile experience refinements */
+/* Mobile-critical layout, safe-area, touch-target, and readability refinements. */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body {
+  min-height: 100svh;
+  overscroll-behavior-y: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button { min-height: 44px; }
+
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(255, 107, 0, 0.6);
+  outline-color: color-mix(in srgb, var(--orange) 60%, white);
+  outline-offset: 2px;
+}
+
+.phone,
+.phone-inner,
+#homeScreen,
+.content,
+.screen,
+.scroll-body,
+.admin-screen,
+.admin-body {
+  min-width: 0;
+}
+
+.phone-inner {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.app-header {
+  padding-top: calc(4px + env(safe-area-inset-top, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+}
+
+.header-row {
+  min-height: 44px;
+  gap: 8px;
+}
+
+.brand { min-width: 0; }
+.brand-text { min-width: 0; }
+.brand-text .name {
+  font-size: clamp(15px, calc(14.5px + 0.45vw), 17px);
+  overflow-wrap: anywhere;
+}
+.brand-text .sub { font-size: clamp(11px, calc(10.5px + 0.25vw), 12px); }
+
+.h-btn,
+.admin-burger,
+.back-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  flex: 0 0 44px;
+}
+
+.hero {
+  width: 100%;
+  min-width: 0;
+  border-radius: 16px;
+  padding: clamp(16px, calc(13px + 1.2vw), 22px);
+  box-shadow: 0 8px 22px rgba(10, 27, 54, 0.24);
+}
+
+.hero-left { min-width: 0; }
+.hero h1 {
+  font-size: clamp(20px, calc(17px + 1.6vw), 26px);
+  overflow-wrap: anywhere;
+}
+.hero .tags {
+  font-size: clamp(11px, calc(10.5px + 0.2vw), 12px);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.hero-robot { flex: 0 0 clamp(58px, 19vw, 78px); min-width: 0; }
+.hero .btn-ai { min-height: 44px; }
+
+.content {
+  overflow-x: clip;
+  overscroll-behavior-y: contain;
+  padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+}
+
+.category-sticky {
+  padding-top: max(10px, env(safe-area-inset-top, 0px));
+  box-shadow: 0 5px 12px rgba(10, 27, 54, 0.06);
+}
+
+.cats-scroll,
+.sort-bar {
+  max-width: 100%;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.cat {
+  min-height: 76px;
+  scroll-snap-align: start;
+  border-radius: 13px;
+  box-shadow: 0 2px 8px rgba(10, 27, 54, 0.06);
+  transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.cat span {
+  min-height: 2.4em;
+  font-size: clamp(10px, calc(9.5px + 0.22vw), 11px);
+  overflow-wrap: anywhere;
+}
+
+.pro-card,
+.booking-item,
+.menu-item,
+.pay-opt,
+.google-account,
+.all-cat {
+  min-width: 0;
+  border-radius: 14px;
+  box-shadow: 0 2px 9px rgba(10, 27, 54, 0.055);
+}
+
+.pro-card {
+  gap: clamp(8px, 2.5vw, 11px);
+  padding: 12px;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.pro-mid,
+.pro-right { min-width: 0; }
+.pro-name {
+  font-size: clamp(13px, calc(12px + 0.4vw), 14px);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.pro-rating,
+.pro-loc {
+  font-size: clamp(11px, calc(10.5px + 0.22vw), 12px);
+  overflow-wrap: anywhere;
+}
+.pro-loc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.tags-row { gap: 5px; }
+.tag { min-height: 22px; line-height: 1.35; }
+.price-pill { font-size: clamp(12px, calc(11.5px + 0.2vw), 13px); }
+
+.bottom-nav {
+  height: calc(68px + env(safe-area-inset-bottom, 0px));
+  padding: 4px max(8px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
+  box-shadow: 0 -4px 16px rgba(10, 27, 54, 0.06);
+}
+
+.nav-item {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 8px;
+  justify-content: center;
+  font-size: clamp(10px, calc(9.5px + 0.2vw), 11px);
+}
+
+.scroll-body {
+  min-height: 0;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+}
+
+.admin-body,
+.admin-nav,
+.google-sheet,
+.google-sheet-body {
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.screen-header,
+.admin-topbar {
+  padding-top: calc(12px + env(safe-area-inset-top, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+}
+
+.screen-header h2,
+.admin-topbar h2 {
+  min-width: 0;
+  font-size: clamp(16px, calc(15px + 0.45vw), 18px);
+  overflow-wrap: anywhere;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea,
+.search-input {
+  min-height: 44px;
+  font-size: 16px;
+}
+
+.back-btn,
+.see-all,
+.google-close,
+.star-pick button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.see-all,
+.google-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+}
+
+.google-close { flex: 0 0 44px; }
+.google-overlay { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.google-sheet {
+  max-height: min(78dvh, 680px);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.google-account { min-height: 64px; }
+.google-btn { min-height: 44px; }
+
+.sticky-bar {
+  padding: 12px max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+.btn-full { min-height: 48px; }
+.admin-nav button,
+.menu-item,
+.pay-opt,
+.sort-chip,
+.all-cat { min-height: 44px; }
+.pin-key { min-width: 56px; min-height: 56px; }
+
+.all-cats-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(7px, 2.2vw, 10px);
+}
+.all-cat {
+  padding: clamp(10px, 3vw, 14px) 6px;
+  overflow-wrap: anywhere;
+}
+.all-cat span {
+  display: inline-block;
+  font-size: clamp(10px, calc(9.5px + 0.2vw), 11px);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.sort-bar { padding: 2px 1px 8px; margin-inline: -1px; }
+.sort-chip {
+  min-height: 44px;
+  padding: 8px 12px;
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+.toast {
+  top: calc(58px + env(safe-area-inset-top, 0px));
+  max-width: calc(100% - 32px);
+  white-space: normal;
+  text-align: center;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cat:hover,
+  .pro-card:hover,
+  .all-cat:hover,
+  .booking-item:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(10, 27, 54, 0.09);
+  }
+}
+
+@media (max-width: 414px) {
+  .app-header { padding-bottom: 14px; }
+  .header-row { margin-bottom: 10px; }
+  .hero { gap: 2px; }
+  .hero .tags { margin-bottom: 8px; }
+  .content { padding-right: 12px; padding-left: 12px; }
+  .category-sticky {
+    margin-right: -12px;
+    margin-left: -12px;
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+  .pro-card { padding: 10px; }
+  .avatar { width: 48px; height: 48px; }
+}
+
+@media (max-width: 360px) {
+  .app-header { padding-right: 12px; padding-left: 12px; }
+  .hero { padding: 13px 10px; }
+  .hero h1 { font-size: clamp(19px, 6vw, 21px); }
+  .hero-robot { flex-basis: 54px; }
+  .robot { transform: scale(0.68); }
+  .hero .tags { font-size: 10px; }
+  .content { padding-right: 10px; padding-left: 10px; }
+  .category-sticky {
+    margin-right: -10px;
+    margin-left: -10px;
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+  .pro-card { gap: 7px; padding: 9px; }
+  .avatar { width: 44px; height: 44px; border-radius: 11px; }
+  .price-pill { padding: 6px 7px; }
+  .all-cats-grid { gap: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+    /* Reference UI refinements: retain the in-app screen, omit the physical device frame. */
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex: 0 0 auto;
+      height: calc(36px + env(safe-area-inset-top, 0px));
+      padding: env(safe-area-inset-top, 0px) 22px 0;
+      color: #fff;
+      background: var(--navy);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1px;
+    }
+    .status-icons { display: flex; align-items: center; gap: 5px; }
+    .status-icons svg { width: 17px; height: 14px; display: block; }
+    .status-battery {
+      padding: 2px 5px;
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: 4px;
+      font-size: 10px;
+      line-height: 1;
+    }
+
+    .app-header {
+      padding-top: 4px;
+      padding-bottom: 17px;
+      background: linear-gradient(105deg, #FF6B00 0%, #FF8A1A 52%, #0A1B36 52.1%);
+    }
+    .header-row { margin-bottom: 12px; }
+    .brand-icon { border-radius: 12px; box-shadow: 0 2px 8px rgba(10,27,54,0.12); }
+    .brand-text .name { font-size: clamp(17px, 4.8vw, 21px); line-height: 1.08; }
+    .brand-text .sub { font-size: 12px; }
+
+    .hero {
+      min-height: 0;
+      padding: clamp(17px, 4.6vw, 24px);
+      border-radius: 18px;
+      background: var(--navy-card);
+      box-shadow: 0 8px 20px rgba(10,27,54,0.22);
+    }
+    .hero h1 {
+      max-width: 14ch;
+      font-size: clamp(25px, 7.1vw, 34px);
+      line-height: 1.08;
+      letter-spacing: -0.7px;
+    }
+    .hero h1 .orange { color: #FF7A1A; }
+    .hero .tags {
+      max-width: none;
+      color: #A8B8D8;
+      font-size: clamp(11px, 3vw, 13px);
+      line-height: 1.35;
+      margin: 8px 0 13px;
+    }
+    .btn-ai {
+      min-height: 48px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: var(--orange-btn);
+      box-shadow: 0 4px 12px rgba(255,107,0,0.3);
+      font-size: 14px;
+    }
+    .hero-robot { flex-basis: clamp(70px, 22vw, 96px); }
+    .robot { transform: scale(0.96); transform-origin: center bottom; }
+
+    .content {
+      width: 100%;
+      max-width: 1232px;
+      padding-top: 14px;
+      padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+      background: var(--bg);
+    }
+    .category-sticky {
+      margin-top: -14px;
+      padding-top: 12px;
+      box-shadow: 0 5px 12px rgba(10,27,54,0.045);
+    }
+    .category-sticky .sec-head { margin-bottom: 10px; }
+    .sec-head h2 {
+      font-size: clamp(17px, 4.5vw, 20px);
+      letter-spacing: -0.25px;
+    }
+    .cats-scroll {
+      gap: 9px;
+      padding: 2px 0 10px;
+      margin-bottom: 10px;
+    }
+    .cat {
+      width: clamp(82px, 24vw, 116px);
+      min-width: clamp(82px, 24vw, 116px);
+      min-height: 142px;
+      padding: 12px 6px 10px;
+      border: 0;
+      border-radius: 13px;
+      box-shadow: 0 4px 10px rgba(10,27,54,0.12);
+    }
+    .cat.yellow, .cat.amber { background: #FBBF24; }
+    .cat.blue { background: #3B82F6; }
+    .cat.purple { background: #8B5CF6; }
+    .cat.pink { background: #EC4899; }
+    .cat.green { background: #34D399; }
+    .cat.cyan { background: #22D3EE; }
+    .cat.rose { background: #FB7185; }
+    .cat.indigo { background: #6366F1; }
+    .cat.teal { background: #14B8A6; }
+    .cat.lime { background: #A3E635; }
+    .cat.fuchsia { background: #D946EF; }
+    .cat.sky { background: #38BDF8; }
+    .cat.orange { background: #FB923C; }
+    .cat.slate { background: #94A3B8; }
+    .cat .cat-icon { background: transparent !important; }
+    .cat-icon {
+      width: clamp(54px, 17vw, 76px);
+      height: clamp(54px, 17vw, 76px);
+      border-radius: 14px;
+      margin-bottom: 7px;
+      font-size: clamp(30px, 9vw, 43px);
+    }
+    .cat span {
+      min-height: 2.2em;
+      color: var(--navy);
+      font-size: clamp(12px, 3.7vw, 15px);
+      line-height: 1.18;
+      font-weight: 700;
+    }
+    .cat.active { outline: 3px solid var(--orange); outline-offset: -3px; }
+
+    .pro-list { gap: 10px; }
+    .pro-card {
+      align-items: center;
+      gap: clamp(9px, 2.6vw, 13px);
+      padding: 11px 12px;
+      border-radius: 15px;
+      box-shadow: 0 4px 13px rgba(10,27,54,0.10);
+    }
+    .avatar { width: clamp(54px, 16vw, 68px); height: clamp(54px, 16vw, 68px); border-radius: 50%; }
+    .pro-name {
+      display: block;
+      max-height: none;
+      margin-bottom: 3px;
+      font-size: clamp(14px, 4vw, 17px);
+      line-height: 1.22;
+      -webkit-line-clamp: unset;
+      line-clamp: unset;
+    }
+    .pro-rating { font-size: clamp(12px, 3.4vw, 14px); margin-bottom: 4px; }
+    .pro-loc { font-size: clamp(11px, 3.1vw, 13px); margin-bottom: 4px; }
+    .tag { font-size: 10px; padding: 3px 7px; }
+    .pro-right { flex: 0 0 auto; max-width: 38%; }
+    .price-pill {
+      color: #fff;
+      background: var(--orange-btn);
+      font-size: clamp(12px, 3.6vw, 15px);
+      padding: 9px 10px;
+      border-radius: 9px;
+    }
+    .price-pill.blue { color: #fff; background: var(--navy); }
+
+    .bottom-nav {
+      height: calc(96px + env(safe-area-inset-bottom, 0px));
+      align-items: flex-start;
+      padding: 5px max(8px, env(safe-area-inset-right, 0px)) calc(22px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
+      background: var(--navy);
+      border-top: 0;
+      box-shadow: 0 -5px 18px rgba(10,27,54,0.16);
+    }
+    .nav-item {
+      min-height: 54px;
+      flex: 1 1 0;
+      color: #A8B8D8;
+      font-size: 11px;
+      font-weight: 600;
+      gap: 3px;
+    }
+    .nav-item.active { color: var(--orange-btn); }
+    .nav-item svg { width: 24px; height: 24px; }
+    .bottom-nav .powered {
+      position: absolute;
+      right: 0;
+      bottom: calc(5px + env(safe-area-inset-bottom, 0px));
+      left: 0;
+      z-index: 21;
+      padding: 0 12px;
+      color: #C4CEE0;
+      font-size: 9px;
+      line-height: 1.2;
+      pointer-events: none;
+    }
+
+    @media (max-width: 360px) {
+      .status-bar { height: calc(32px + env(safe-area-inset-top, 0px)); padding-inline: 15px; }
+      .app-header { padding-right: 12px; padding-left: 12px; }
+      .hero { padding: 15px 12px; }
+      .hero h1 { font-size: clamp(23px, 7vw, 26px); }
+      .hero-robot { flex-basis: 62px; }
+      .robot { transform: scale(0.82); }
+      .cat { width: 80px; min-width: 80px; min-height: 132px; }
+      .cat-icon { width: 54px; height: 54px; font-size: 30px; }
+      .pro-card { gap: 7px; padding: 9px; }
+      .pro-right { max-width: 34%; }
+      .price-pill { padding: 8px 7px; }
+    }
+    /* Keep header controls in-flow and reserve the bottom nav's safe-area footprint. */
+    @media (max-width: 600px) {
+      html,
+      body {
+        height: 100%;
+        overflow: hidden;
+      }
+
+      .phone {
+        height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+      }
+
+      #homeScreen {
+        height: 100%;
+        min-height: 0;
+        overflow: hidden;
+      }
+
+      .brand-text .name {
+        font-size: clamp(14.5px, 4vw, 16px);
+        white-space: nowrap;
+      }
+
+      .admin-burger {
+        position: static;
+        top: auto;
+        right: auto;
+        z-index: 25;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.18);
+      }
+
+      .bottom-nav {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        flex: 0 0 calc(68px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .content {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-y: contain;
+        scroll-behavior: smooth;
+        padding-bottom: 12px;
+      }
+
+      .category-sticky {
+        position: static;
+        top: auto;
+        z-index: auto;
+      }
+    }
+
+    /* Reclaim vertical space on compact phones without shrinking 44px controls. */
+    @media (max-width: 360px) {
+      .header-row { gap: 6px; margin-bottom: 10px; }
+      .brand { flex: 1 1 auto; gap: 7px; }
+      .brand-text .name { font-size: clamp(14px, 4.4vw, 16px); white-space: normal; }
+      .header-actions { flex: 0 0 auto; gap: 4px; }
+      .hero { min-height: 160px; padding: 13px 11px; }
+      .category-sticky { margin-bottom: 10px; padding-top: 8px; }
+      .category-sticky .sec-head { margin-bottom: 7px; }
+      .cats-scroll { margin-bottom: 8px; padding-bottom: 4px; }
+      .cat { min-height: 116px; padding: 9px 5px 8px; }
+      .cat-icon { width: 48px; height: 48px; margin-bottom: 5px; font-size: 27px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .content { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="phone-inner" id="app">
+      <div class="toast" id="toast"></div>
+      <div class="ai-overlay" id="aiOverlay">
+        <div class="ai-spin"></div>
+        <h3>AI is matching the best pros…</h3>
+        <p>Analyzing location, ratings & availability</p>
+      </div>
+
+      <!-- Admin side drawer -->
+      <div class="admin-drawer" id="adminDrawer">
+        <div class="admin-backdrop" onclick="closeAdminDrawer()"></div>
+        <div class="admin-panel">
+          <div class="admin-panel-header">
+            <div style="width:36px;height:36px;border-radius:10px;background:#FF6B00;display:flex;align-items:center;justify-content:center;font-size:16px;">⚙️</div>
+            <div>
+              <strong>Admin CMS</strong>
+              <span>Service Buddy AI</span>
+            </div>
+          </div>
+          <div class="admin-nav">
+            <button onclick="openAdminSection('dashboard')">📊 Dashboard</button>
+            <button onclick="openAdminSection('categories')">📁 Categories</button>
+            <button onclick="openAdminSection('pros')">👷 Pros</button>
+            <button onclick="openAdminSection('bookings')">📅 Bookings</button>
+            <button onclick="openAdminSection('payments')">💳 Payments</button>
+            <button onclick="adminLogout()" style="color:#FCA5A5;margin-top:8px;">🚪 Logout Admin</button>
+          </div>
+          <div class="admin-panel-footer">PIN protected · v1.0</div>
+        </div>
+      </div>
+
+      <!-- Admin PIN + CMS screens -->
+      <div class="admin-screen" id="adminPinScreen">
+        <div class="pin-screen">
+          <div style="font-size:36px;margin-bottom:8px;">🔐</div>
+          <h3 style="font-size:18px;font-weight:700;">Admin Access</h3>
+          <p style="font-size:13px;opacity:0.7;margin-top:4px;">Enter PIN to continue</p>
+          <div class="pin-dots" id="pinDots">
+            <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+            <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+            <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+          </div>
+          <div class="pin-pad">
+            <button class="pin-key" onclick="pinPress('1')">1</button>
+            <button class="pin-key" onclick="pinPress('2')">2</button>
+            <button class="pin-key" onclick="pinPress('3')">3</button>
+            <button class="pin-key" onclick="pinPress('4')">4</button>
+            <button class="pin-key" onclick="pinPress('5')">5</button>
+            <button class="pin-key" onclick="pinPress('6')">6</button>
+            <button class="pin-key" onclick="pinPress('7')">7</button>
+            <button class="pin-key" onclick="pinPress('8')">8</button>
+            <button class="pin-key" onclick="pinPress('9')">9</button>
+            <button class="pin-key action" onclick="closeAdminPin()">Cancel</button>
+            <button class="pin-key" onclick="pinPress('0')">0</button>
+            <button class="pin-key action" onclick="pinBack()">⌫</button>
+          </div>
+          <div class="pin-error" id="pinError"></div>
+        </div>
+      </div>
+
+      <div class="admin-screen" id="adminCmsScreen">
+        <div class="admin-topbar">
+          <button class="back-btn" style="background:rgba(255,255,255,0.15);color:#fff;" onclick="openAdminDrawer()">☰</button>
+          <h2 id="adminTitle">Dashboard</h2>
+          <button class="back-btn" style="background:rgba(255,255,255,0.15);color:#fff;font-size:14px;" onclick="closeAdminCms()">✕</button>
+        </div>
+        <div class="admin-body" id="adminBody"></div>
+      </div>
+
+      <!-- HOME -->
+      <div id="homeScreen" style="display:flex;flex-direction:column;height:100%;">
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="status-icons" aria-label="Signal and battery status">
+            <svg viewBox="0 0 18 14" fill="currentColor" aria-hidden="true"><path d="M1 10h3v3H1zm5-3h3v6H6zm5-3h3v9h-3zm5-3h2v12h-2z"/></svg>
+            <svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 5.5a12 12 0 0 1 16 0M5 8.5a7.5 7.5 0 0 1 10 0M8 11.5a3 3 0 0 1 4 0"/><circle cx="10" cy="13" r=".8" fill="currentColor" stroke="none"/></svg>
+            <span class="status-battery">92%</span>
+          </div>
+        </div>
+        <div class="app-header">
+          <div class="header-row">
+            <div class="brand">
+              <div class="brand-icon">
+                <svg viewBox="0 0 40 40" fill="none">
+                  <rect x="6" y="10" width="28" height="24" rx="8" fill="#FF6B00"/>
+                  <circle cx="15" cy="20" r="3" fill="#0A1B36"/>
+                  <circle cx="25" cy="20" r="3" fill="#0A1B36"/>
+                  <path d="M14 26c2 2.5 10 2.5 12 0" stroke="#0A1B36" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="20" cy="6" r="2.5" fill="#00E5FF"/>
+                  <path d="M20 8.5v2" stroke="#FF8A1A" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <div class="brand-text">
+                <div class="name">Service Buddy AI</div>
+                <div class="sub">Philippines</div>
+              </div>
+            </div>
+            <div class="header-actions">
+              <button class="h-btn" onclick="showScreen('search')">
+                <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+              </button>
+              <button class="h-btn">
+                <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              </button>
+              <button class="admin-burger" id="adminBurger" onclick="openAdminDrawer()" title="Admin" aria-label="Open admin menu">☰</button>
+            </div>
+          </div>
+          <div class="hero">
+            <div class="hero-pattern"></div>
+            <div class="hero-left">
+              <h1><span class="orange">Find a Service</span><br>Professional</h1>
+              <div class="tags">AI-powered · Trusted · On-demand · Available now</div>
+              <button class="btn-ai" onclick="startAISearch()">Start AI Search →</button>
+            </div>
+            <div class="hero-robot">
+              <div class="robot">
+                <span class="sparkle s1">✦</span>
+                <span class="sparkle s2">✦</span>
+                <div class="robot-head">
+                  <div class="robot-antenna"></div>
+                  <div class="robot-face">
+                    <div class="robot-eye"></div>
+                    <div class="robot-eye"></div>
+                  </div>
+                </div>
+                <div class="robot-body">
+                  <div class="robot-arm l"></div>
+                  <div class="robot-arm r"></div>
+                  <div class="robot-clip"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="content">
+          <div class="category-sticky">
+            <div class="sec-head">
+              <h2>Categories</h2>
+              <button class="see-all" onclick="showScreen('categories')">See all 15 →</button>
+            </div>
+            <div class="cats-scroll" id="catsScroll">
+              <!-- filled by JS -->
+            </div>
+          </div>
+          <div class="sec-head">
+            <h2>Top AI Recommended Pros</h2>
+            <button class="see-all" onclick="showScreen('search')">See all →</button>
+          </div>
+          <div class="sort-bar">
+            <button class="sort-chip active" data-sort="ai" onclick="sortPros('ai')">AI Match</button>
+            <button class="sort-chip" data-sort="distance" onclick="sortPros('distance')">Nearest</button>
+            <button class="sort-chip" data-sort="rating" onclick="sortPros('rating')">Top rated</button>
+            <button class="sort-chip" data-sort="price" onclick="sortPros('price')">Lowest price</button>
+          </div>
+          <div class="pro-list" id="proList"></div>
+        </div>
+        <div class="bottom-nav">
+          <button class="nav-item active" onclick="showScreen('home')">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            Home
+          </button>
+          <button class="nav-item" onclick="showScreen('search')">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            Search
+          </button>
+          <button class="nav-item" onclick="showScreen('bookings')">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Bookings
+          </button>
+          <button class="nav-item" onclick="showScreen('profile')">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Profile
+          </button>
+          <div class="powered">Powered by AI · Serving Metro Manila · Cebu · Davao</div>
+        </div>
+      </div>
+
+      <!-- ALL CATEGORIES -->
+      <div class="screen" id="categoriesScreen">
+        <div class="screen-header">
+          <button class="back-btn" onclick="showScreen('home')">←</button>
+          <h2>All 50 Categories</h2>
+        </div>
+        <div class="scroll-body">
+          <div class="all-cats-grid" id="allCatsGrid"></div>
+        </div>
+      </div>
+
+      <!-- SEARCH -->
+      <div class="screen" id="searchScreen">
+        <div class="screen-header">
+          <button class="back-btn" onclick="showScreen('home')">←</button>
+          <h2>Search Pros</h2>
+        </div>
+        <div class="scroll-body">
+          <input class="search-input" id="searchInput" placeholder="Search carpenter, plumber, massage…" oninput="filterSearch()" />
+          <div class="pro-list" id="searchResults"></div>
+        </div>
+      </div>
+
+      <!-- DETAIL -->
+      <div class="screen" id="detailScreen">
+        <div class="screen-header">
+          <button class="back-btn" onclick="showScreen('home')">←</button>
+          <h2 id="detailTitle">Pro Details</h2>
+        </div>
+        <div class="scroll-body" id="detailBody"></div>
+        <div class="sticky-bar">
+          <button class="btn-full" onclick="goToBooking()">Book Now</button>
+        </div>
+      </div>
+
+      <!-- BOOKING -->
+      <div class="screen" id="bookingScreen">
+        <div class="screen-header">
+          <button class="back-btn" onclick="showScreen('detail')">←</button>
+          <h2>Book Service</h2>
+        </div>
+        <div class="scroll-body">
+          <div class="card" id="bookingSummary"></div>
+          <div class="form-group">
+            <label>Service Date</label>
+            <input type="date" id="serviceDate" />
+          </div>
+          <div class="form-group">
+            <label>Preferred Time</label>
+            <select id="serviceTime">
+              <option>Morning (8AM – 12PM)</option>
+              <option selected>Afternoon (1PM – 5PM)</option>
+              <option>Evening (6PM – 9PM)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Service Address</label>
+            <input type="text" id="address" value="Unit 4B, Green Residences, Makati" />
+          </div>
+          <div class="form-group">
+            <label>Notes / Job Description</label>
+            <textarea id="notes" placeholder="Describe the work needed…"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Estimated Hours</label>
+            <select id="hours" onchange="updateTotal()">
+              <option value="1">1 hour</option>
+              <option value="2" selected>2 hours</option>
+              <option value="3">3 hours</option>
+              <option value="4">4 hours</option>
+            </select>
+          </div>
+        </div>
+        <div class="sticky-bar">
+          <button class="btn-full" onclick="goToPayment()">Continue to Payment</button>
+        </div>
+      </div>
+
+      <!-- PAYMENT -->
+      <div class="screen" id="paymentScreen">
+        <div class="screen-header">
+          <button class="back-btn" onclick="showScreen('booking')">←</button>
+          <h2>Payment</h2>
+        </div>
+        <div class="scroll-body">
+          <div class="card" id="paymentSummary"></div>
+          <div class="sec-head" style="margin-top:4px;">
+            <h2 style="font-size:14px;">Choose Payment Method</h2>
+          </div>
+          <div class="pay-methods">
+            <label class="pay-opt selected" onclick="selectPay(this)">
+              <input type="radio" name="pay" value="gcash" checked />
+              <div class="pay-logo gcash">GCash</div>
+              <div class="pay-info"><strong>GCash</strong><span>Instant · Most popular in PH</span></div>
+            </label>
+            <label class="pay-opt" onclick="selectPay(this)">
+              <input type="radio" name="pay" value="maya" />
+              <div class="pay-logo maya">Maya</div>
+              <div class="pay-info"><strong>Maya</strong><span>Pay with Maya wallet</span></div>
+            </label>
+            <label class="pay-opt" onclick="selectPay(this)">
+              <input type="radio" name="pay" value="card" />
+              <div class="pay-logo card">CARD</div>
+              <div class="pay-info"><strong>Credit / Debit Card</strong><span>Visa, Mastercard, JCB</span></div>
+            </label>
+            <label class="pay-opt" onclick="selectPay(this)">
+              <input type="radio" name="pay" value="cod" />
+              <div class="pay-logo cod">COD</div>
+              <div class="pay-info"><strong>Cash on Service</strong><span>Pay the pro directly</span></div>
+            </label>
+          </div>
+          <!-- GCash QR – real generated QR -->
+          <div id="gcashMock" class="gcash-mock" style="display:none;">
+            <div style="font-size:13px;font-weight:600;opacity:0.9;">Scan with GCash</div>
+            <div class="qr-wrap" id="qrContainer">
+              <!-- QR canvas injected by JS -->
+            </div>
+            <div class="amount" id="gcashAmount">₱700.00</div>
+            <div class="ref" id="gcashRef">Ref: SB-PENDING</div>
+            <div class="merchant">Merchant: Service Buddy AI · Philippines</div>
+          </div>
+        </div>
+        <div class="sticky-bar">
+          <button class="btn-full" id="payBtn" onclick="processPayment()">Pay ₱700 with GCash</button>
+        </div>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="screen" id="successScreen">
+        <div class="success-body">
+          <div class="success-icon">✓</div>
+          <h2>Booking Confirmed!</h2>
+          <p>Your service request has been sent to the pro. They will contact you shortly.</p>
+          <div class="ref-box" id="refCode">SB-20261126-8842</div>
+          <button class="btn-full" style="margin-bottom:10px;" onclick="showScreen('bookings')">View My Bookings</button>
+          <button class="btn-full" style="background:#1A1F2E;box-shadow:none;" onclick="showScreen('home')">Back to Home</button>
+        </div>
+      </div>
+
+      <!-- BOOKINGS -->
+      <div class="screen" id="bookingsScreen">
+        <div class="screen-header">
+          <button class="back-btn" onclick="showScreen('home')">←</button>
+          <h2>My Bookings</h2>
+        </div>
+        <div class="scroll-body" id="bookingsList">
+          <div style="text-align:center;padding:48px 20px;color:#9CA3AF;">
+            <div style="font-size:40px;margin-bottom:12px;">📅</div>
+            <p>No bookings yet. Book a pro to get started!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOOKING DETAIL + TIMELINE -->
+      <div class="screen" id="bookingDetailScreen">
+        <div class="screen-header">
+          <button class="back-btn" onclick="showScreen('bookings')">←</button>
+          <h2>Booking Details</h2>
+        </div>
+        <div class="scroll-body" id="bookingDetailBody"></div>
+      </div>
+
+      <!-- REVIEW -->
+      <div class="screen" id="reviewScreen">
+        <div class="screen-header">
+          <button class="back-btn" onclick="showScreen('bookings')">←</button>
+          <h2>Rate your pro</h2>
+        </div>
+        <div class="scroll-body" style="text-align:center;">
+          <img id="reviewAvatar" src="" style="width:72px;height:72px;border-radius:16px;object-fit:cover;margin:8px auto 12px;display:block;" />
+          <h3 id="reviewProName" style="font-size:16px;margin-bottom:4px;"></h3>
+          <p style="font-size:13px;color:#6B7280;margin-bottom:8px;">How was the service?</p>
+          <div class="star-pick" id="starPick">
+            <button type="button" data-v="1" onclick="setReviewStars(1)">★</button>
+            <button type="button" data-v="2" onclick="setReviewStars(2)">★</button>
+            <button type="button" data-v="3" onclick="setReviewStars(3)">★</button>
+            <button type="button" data-v="4" onclick="setReviewStars(4)">★</button>
+            <button type="button" data-v="5" onclick="setReviewStars(5)">★</button>
+          </div>
+          <div class="form-group" style="text-align:left;margin-top:8px;">
+            <label>Comment (optional)</label>
+            <textarea id="reviewComment" placeholder="Share your experience…"></textarea>
+          </div>
+          <button class="btn-full" onclick="submitReview()">Submit Review</button>
+        </div>
+      </div>
+
+      <!-- PROFILE -->
+      <div class="screen" id="profileScreen">
+        <!-- Logged OUT state -->
+        <div id="profileLoggedOut" style="display:none;flex:1;flex-direction:column;">
+          <div class="profile-top" style="padding-bottom:32px;">
+            <div class="profile-av" style="background:rgba(255,255,255,0.2);color:#fff;font-size:28px;">?</div>
+            <h3 style="font-size:17px;margin-bottom:4px;">Welcome</h3>
+            <p style="font-size:12.5px;opacity:0.9;">Sign in to book services & manage bookings</p>
+          </div>
+          <div style="padding:24px 20px;flex:1;">
+            <p style="text-align:center;font-size:13px;color:#6B7280;margin-bottom:20px;">Continue with your Google account</p>
+            <button class="google-btn" onclick="startGoogleLogin()">
+              <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+              Continue with Google
+            </button>
+            <div style="margin:18px 0;display:flex;align-items:center;gap:12px;">
+              <div style="flex:1;height:1px;background:#E5E7EB;"></div>
+              <span style="font-size:12px;color:#9CA3AF;">or</span>
+              <div style="flex:1;height:1px;background:#E5E7EB;"></div>
+            </div>
+            <button class="btn-full" style="background:#1A1F2E;box-shadow:none;margin-bottom:10px;" onclick="mockEmailLogin()">Continue with Email</button>
+            <p style="text-align:center;font-size:11px;color:#9CA3AF;margin-top:16px;line-height:1.4;">
+              By continuing you agree to our Terms of Service and Privacy Policy
+            </p>
+          </div>
+        </div>
+
+        <!-- Logged IN state -->
+        <div id="profileLoggedIn" style="display:none;flex:1;flex-direction:column;overflow-y:auto;">
+          <div class="profile-top">
+            <div class="profile-av" id="profileAvatar" style="overflow:hidden;padding:0;">
+              <img id="profileAvatarImg" src="" alt="" style="width:100%;height:100%;object-fit:cover;display:none;" />
+              <span id="profileAvatarInitials">JL</span>
+            </div>
+            <h3 style="font-size:17px;margin-bottom:3px;" id="profileName">Jorjan Lanaja</h3>
+            <p style="font-size:12.5px;opacity:0.9;" id="profileEmail">jorjan@gmail.com</p>
+            <div style="margin-top:8px;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.2);padding:4px 10px;border-radius:20px;font-size:11px;">
+              <svg width="14" height="14" viewBox="0 0 48 48"><path fill="#fff" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#fff" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/></svg>
+              Signed in with Google
+            </div>
+          </div>
+          <div class="menu-list">
+            <div class="menu-item">📍 Saved Addresses <span class="arrow">›</span></div>
+            <div class="menu-item">💳 Payment Methods <span class="arrow">›</span></div>
+            <div class="menu-item">⭐ My Reviews <span class="arrow">›</span></div>
+            <div class="menu-item">🔔 Notifications <span class="arrow">›</span></div>
+            <div class="menu-item">❓ Help & Support <span class="arrow">›</span></div>
+            <div class="menu-item">⚙️ Settings <span class="arrow">›</span></div>
+          </div>
+          <div style="padding:16px;text-align:center;">
+            <button class="btn-full" style="background:#EF4444;box-shadow:none;" onclick="logout()">Log Out</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Google OAuth mock overlay -->
+      <div id="googleOverlay" class="google-overlay">
+        <div class="google-sheet">
+          <div class="google-sheet-header">
+            <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            <span>Sign in with Google</span>
+            <button class="google-close" onclick="closeGoogleLogin()">✕</button>
+          </div>
+          <div class="google-sheet-body" id="googleSheetBody">
+            <p style="font-size:13px;color:#5f6368;margin-bottom:16px;">Choose an account to continue to <strong>Service Buddy AI</strong></p>
+            <div class="google-account" onclick="completeGoogleLogin('Jorjan Lanaja','jorjan.lanaja@gmail.com','https://i.pravatar.cc/150?img=12')">
+              <img src="https://i.pravatar.cc/80?img=12" alt="" />
+              <div>
+                <strong>Jorjan Lanaja</strong>
+                <span>jorjan.lanaja@gmail.com</span>
+              </div>
+            </div>
+            <div class="google-account" onclick="completeGoogleLogin('Maya Reyes','maya.reyes@gmail.com','https://i.pravatar.cc/150?img=5')">
+              <img src="https://i.pravatar.cc/80?img=5" alt="" />
+              <div>
+                <strong>Maya Reyes</strong>
+                <span>maya.reyes@gmail.com</span>
+              </div>
+            </div>
+            <div class="google-account" onclick="completeGoogleLogin('Use another account','','')">
+              <div class="google-other">+</div>
+              <div>
+                <strong>Use another account</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+        // 50 Categories - original 15 kept, +35 added
+    const categories = [
+      { name: "Carpenter", icon: "\uD83D\uDD28", color: "yellow" },
+      { name: "Plumber", icon: "\uD83D\uDD27", color: "blue" },
+      { name: "Electrician", icon: "\u26A1", color: "purple" },
+      { name: "Barber", icon: "\u2702\uFE0F", color: "pink" },
+      { name: "Massage Therapist", icon: "\uD83D\uDC86", color: "green" },
+      { name: "House Cleaning", icon: "\uD83E\uDDF9", color: "cyan" },
+      { name: "Aircon Technician", icon: "\u2744\uFE0F", color: "sky" },
+      { name: "Painter", icon: "\uD83C\uDFA8", color: "amber" },
+      { name: "Appliance Repair", icon: "\uD83D\uDD0C", color: "indigo" },
+      { name: "Gardening / Gardener", icon: "\uD83C\uDF3F", color: "lime" },
+      { name: "Nail Technician", icon: "\uD83D\uDC85", color: "rose" },
+      { name: "Makeup Artist", icon: "\uD83D\uDC84", color: "fuchsia" },
+      { name: "Laundry Services", icon: "\uD83D\uDC55", color: "teal" },
+      { name: "Motorcycle Mechanic", icon: "\uD83C\uDFCD\uFE0F", color: "orange" },
+      { name: "Pest Control", icon: "\uD83D\uDC1C", color: "slate" },
+      { name: "Welder", icon: "\uD83D\uDD25", color: "orange" },
+      { name: "HVAC Technician", icon: "\uD83C\uDF2C\uFE0F", color: "sky" },
+      { name: "CCTV / Security Installer", icon: "\uD83D\uDCF9", color: "slate" },
+      { name: "Computer / Laptop Repair", icon: "\uD83D\uDCBB", color: "indigo" },
+      { name: "Cellphone Repair", icon: "\uD83D\uDCF1", color: "blue" },
+      { name: "Photographer", icon: "\uD83D\uDCF7", color: "purple" },
+      { name: "Videographer", icon: "\uD83C\uDFA5", color: "pink" },
+      { name: "DJ / Sound System", icon: "\uD83C\uDFA7", color: "fuchsia" },
+      { name: "Event Styling / Decorator", icon: "\uD83C\uDF88", color: "rose" },
+      { name: "Caterer / Cook", icon: "\uD83C\uDF72", color: "amber" },
+      { name: "Baker", icon: "\uD83C\uDF5E", color: "yellow" },
+      { name: "Driver / Hatid-Sundo", icon: "\uD83D\uDE97", color: "cyan" },
+      { name: "Mover / Delivery Helper", icon: "\uD83D\uDE9A", color: "teal" },
+      { name: "House Helper / Kasambahay", icon: "\uD83C\uDFE0", color: "green" },
+      { name: "Babysitter / Nanny", icon: "\uD83D\uDC76", color: "pink" },
+      { name: "Caregiver / Elderly Care", icon: "\u2764\uFE0F", color: "rose" },
+      { name: "Tutor / Academic Tutor", icon: "\uD83D\uDCDA", color: "blue" },
+      { name: "Virtual Assistant", icon: "\uD83E\uDDD1\u200D\uD83D\uDCBB", color: "indigo" },
+      { name: "Graphic Designer", icon: "\u270F\uFE0F", color: "purple" },
+      { name: "Web Developer", icon: "\uD83C\uDF10", color: "sky" },
+      { name: "Social Media Manager", icon: "\uD83D\uDCE3", color: "fuchsia" },
+      { name: "Accountant / Bookkeeper", icon: "\uD83E\uDDEE", color: "slate" },
+      { name: "Real Estate Agent", icon: "\uD83C\uDFD8\uFE0F", color: "lime" },
+      { name: "Tour Guide", icon: "\uD83D\uDDFA\uFE0F", color: "green" },
+      { name: "Fitness Coach / Trainer", icon: "\uD83C\uDFCB\uFE0F", color: "orange" },
+      { name: "Yoga Instructor", icon: "\uD83E\uDDD8", color: "teal" },
+      { name: "Hair Stylist", icon: "\uD83D\uDC87", color: "pink" },
+      { name: "Facial / Skin Care", icon: "\u2728", color: "cyan" },
+      { name: "Tattoo Artist", icon: "\uD83D\uDD8B\uFE0F", color: "slate" },
+      { name: "Eyebrow / Lash Technician", icon: "\uD83D\uDC41\uFE0F", color: "rose" },
+      { name: "Tailor / Seamstress", icon: "\uD83E\uDDF5", color: "amber" },
+      { name: "Shoemaker / Shoe Repair", icon: "\uD83D\uDC5E", color: "yellow" },
+      { name: "Watch Repair", icon: "\u231A", color: "indigo" },
+      { name: "Locksmith / Key Duplication", icon: "\uD83D\uDD11", color: "amber" },
+      { name: "Car Wash / Auto Detailing", icon: "\uD83D\uDEBF", color: "sky" },
+    ];
+
+    const pros = [
+      { id:1, name:"Juan M.", role:"Carpenter", rating:4.9, reviews:128, price:350, distance:"2.3km", availability:"Available today", tags:["AI Best Match","Fast Response"], tagClass:"", verified:true, avatar:"https://i.pravatar.cc/150?img=12", bio:"10+ years experience in furniture, cabinets, and home repairs. Licensed and insured." },
+      { id:2, name:"Maya R.", role:"Plumber", rating:4.8, reviews:96, price:400, distance:"1.1km", availability:"Available now", tags:["Top Rated","Same-day"], tagClass:"blue", verified:true, avatar:"https://i.pravatar.cc/150?img=5", bio:"Expert in leak repair, pipe installation, and bathroom remodeling." },
+      { id:3, name:"Carlo D.", role:"Electrician", rating:5.0, reviews:210, price:380, distance:"3.0km", availability:"Available tomorrow", tags:["Expert","Licensed"], tagClass:"", verified:true, avatar:"https://i.pravatar.cc/150?img=33", bio:"Master electrician. Specializes in residential wiring and smart home installs." },
+      { id:4, name:"Ana S.", role:"Barber", rating:4.7, reviews:84, price:250, distance:"0.8km", availability:"Available today", tags:["Home Service","Popular"], tagClass:"green", verified:true, avatar:"https://i.pravatar.cc/150?img=9", bio:"Modern cuts and classic styles. Mobile barber — I come to you." },
+      { id:5, name:"Liza P.", role:"Massage Therapist", rating:4.9, reviews:156, price:450, distance:"1.5km", availability:"Available now", tags:["Top Rated","Home Service"], tagClass:"blue", verified:true, avatar:"https://i.pravatar.cc/150?img=20", bio:"Licensed massage therapist. Swedish, deep tissue, and sports massage." },
+      { id:6, name:"Ramon G.", role:"House Cleaning", rating:4.6, reviews:73, price:300, distance:"2.0km", availability:"Available today", tags:["Reliable","Same-day"], tagClass:"", verified:true, avatar:"https://i.pravatar.cc/150?img=15", bio:"Thorough home and office cleaning. Eco-friendly products available." },
+      { id:7, name:"Ken T.", role:"Aircon Technician", rating:4.8, reviews:112, price:500, distance:"3.2km", availability:"Available tomorrow", tags:["Licensed","Fast Response"], tagClass:"", verified:true, avatar:"https://i.pravatar.cc/150?img=51", bio:"AC cleaning, repair, and installation. All major brands." },
+      { id:8, name:"Sofia V.", role:"Painter", rating:4.7, reviews:89, price:320, distance:"2.7km", availability:"Available today", tags:["Quality Work"], tagClass:"", verified:true, avatar:"https://i.pravatar.cc/150?img=25", bio:"Interior and exterior painting. Color consultation included." },
+      { id:9, name:"Marco L.", role:"Appliance Repair", rating:4.9, reviews:134, price:420, distance:"1.8km", availability:"Available now", tags:["AI Best Match","Expert"], tagClass:"", verified:true, avatar:"https://i.pravatar.cc/150?img=60", bio:"Washing machine, fridge, oven, and more. Genuine parts." },
+      { id:10, name:"Elena C.", role:"Gardening / Gardener", rating:4.5, reviews:58, price:280, distance:"4.1km", availability:"Available today", tags:["Budget Friendly"], tagClass:"", verified:false, avatar:"https://i.pravatar.cc/150?img=32", bio:"Lawn care, plant maintenance, and garden design." },
+      { id:11, name:"Nikki A.", role:"Nail Technician", rating:4.8, reviews:97, price:350, distance:"1.2km", availability:"Available now", tags:["Home Service","Popular"], tagClass:"green", verified:true, avatar:"https://i.pravatar.cc/150?img=44", bio:"Manicure, pedicure, gel, and nail art. Mobile service." },
+      { id:12, name:"Tara M.", role:"Makeup Artist", rating:5.0, reviews:145, price:800, distance:"2.5km", availability:"Available tomorrow", tags:["Top Rated","Expert"], tagClass:"blue", verified:true, avatar:"https://i.pravatar.cc/150?img=47", bio:"Bridal, events, and photoshoot makeup. Soft glam specialist." },
+      { id:13, name:"Benjie R.", role:"Laundry Services", rating:4.6, reviews:66, price:200, distance:"0.9km", availability:"Available today", tags:["Fast Response"], tagClass:"", verified:true, avatar:"https://i.pravatar.cc/150?img=68", bio:"Wash, dry, fold, and iron. Pickup and delivery available." },
+      { id:14, name:"Jay F.", role:"Motorcycle Mechanic", rating:4.7, reviews:81, price:300, distance:"3.5km", availability:"Available now", tags:["Licensed"], tagClass:"", verified:true, avatar:"https://i.pravatar.cc/150?img=13", bio:"Tune-up, oil change, and major repairs. All brands." },
+      { id:15, name:"Rico S.", role:"Pest Control", rating:4.8, reviews:103, price:550, distance:"2.9km", availability:"Available tomorrow", tags:["Licensed","Same-day"], tagClass:"", verified:true, avatar:"https://i.pravatar.cc/150?img=70", bio:"Termite, cockroach, and rodent control. Safe for homes with kids." }
+    ];
+
+    let selectedPro = null, currentHours = 2, bookings = [], currentPayMethod = 'gcash';
+    let currentUser = null; // { name, email, avatar, provider }
+
+    function loadAuth() {
+      try {
+        const raw = localStorage.getItem('sb_user');
+        if (raw) currentUser = JSON.parse(raw);
+      } catch (e) { currentUser = null; }
+    }
+
+    function saveAuth() {
+      if (currentUser) localStorage.setItem('sb_user', JSON.stringify(currentUser));
+      else localStorage.removeItem('sb_user');
+    }
+
+    function renderProfile() {
+      const out = document.getElementById('profileLoggedOut');
+      const inn = document.getElementById('profileLoggedIn');
+      if (!out || !inn) return;
+      if (currentUser) {
+        out.style.display = 'none';
+        inn.style.display = 'flex';
+        document.getElementById('profileName').textContent = currentUser.name;
+        document.getElementById('profileEmail').textContent = currentUser.email || '';
+        const img = document.getElementById('profileAvatarImg');
+        const initials = document.getElementById('profileAvatarInitials');
+        if (currentUser.avatar) {
+          img.src = currentUser.avatar;
+          img.style.display = 'block';
+          initials.style.display = 'none';
+        } else {
+          img.style.display = 'none';
+          initials.style.display = 'flex';
+          initials.textContent = (currentUser.name || '?').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+        }
+      } else {
+        out.style.display = 'flex';
+        inn.style.display = 'none';
+      }
+    }
+
+    function startGoogleLogin() {
+      document.getElementById('googleOverlay').classList.add('active');
+    }
+
+    function closeGoogleLogin() {
+      document.getElementById('googleOverlay').classList.remove('active');
+    }
+
+    function completeGoogleLogin(name, email, avatar) {
+      if (!email) {
+        // "Use another account" → simple mock prompt
+        name = prompt('Enter name:', 'Guest User') || 'Guest User';
+        email = prompt('Enter email:', 'guest@gmail.com') || 'guest@gmail.com';
+        avatar = '';
+      }
+      // Simulate network delay like real OAuth
+      closeGoogleLogin();
+      toast('Signing in…');
+      setTimeout(() => {
+        currentUser = { name, email, avatar, provider: 'google' };
+        saveAuth();
+        renderProfile();
+        toast('Signed in with Google');
+      }, 700);
+    }
+
+    function mockEmailLogin() {
+      const email = prompt('Email address:', 'you@email.com');
+      if (!email) return;
+      const name = email.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+      currentUser = { name, email, avatar: '', provider: 'email' };
+      saveAuth();
+      renderProfile();
+      toast('Signed in with Email');
+    }
+
+    function logout() {
+      currentUser = null;
+      saveAuth();
+      renderProfile();
+      toast('Logged out');
+    }
+
+    function renderCategories() {
+      // Home horizontal scroll (first 8 + hint)
+      const scrollEl = document.getElementById('catsScroll');
+      scrollEl.innerHTML = categories.map((c, i) => `
+        <div class="cat ${c.color}" onclick="filterCat('${c.name}')">
+          <div class="cat-icon">${c.icon}</div>
+          <span>${c.name.split(' / ')[0].split(' ')[0]}</span>
+        </div>
+      `).join('');
+
+      // All categories grid
+      const grid = document.getElementById('allCatsGrid');
+      grid.innerHTML = categories.map(c => `
+        <div class="all-cat" onclick="filterCat('${c.name}'); showScreen('home');">
+          <div class="icon" style="background:${getColorBg(c.color)}">${c.icon}</div>
+          <span>${c.name}</span>
+        </div>
+      `).join('');
+    }
+
+    function getColorBg(color) {
+      const map = {
+        yellow:'#FEF3C7', blue:'#DBEAFE', purple:'#EDE9FE', pink:'#FCE7F3',
+        green:'#D1FAE5', cyan:'#CFFAFE', sky:'#E0F2FE', amber:'#FEF3C7',
+        indigo:'#E0E7FF', lime:'#ECFCCB', rose:'#FFE4E6', fuchsia:'#FAE8FF',
+        teal:'#CCFBF1', orange:'#FFEDD5', slate:'#F1F5F9'
+      };
+      return map[color] || '#F3F4F6';
+    }
+
+    function renderPros(list, containerId) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = list.map(p => `
+        <div class="pro-card" onclick="openDetail(${p.id})">
+          <div class="avatar-wrap">
+            <img class="avatar" src="${p.avatar}" alt="${p.name}" />
+            ${p.verified ? `<div class="badge-check"><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>` : ''}
+          </div>
+          <div class="pro-mid">
+            <div class="pro-name">${p.name} <span class="role">• ${p.role}</span></div>
+            <div class="pro-rating"><span class="star">★</span> ${p.rating} <span>(${p.reviews} reviews)</span></div>
+            <div class="pro-loc">${p.distance} · ${p.availability}</div>
+            <div class="tags-row">${p.tags.map(t => `<span class="tag ${p.tagClass}">${t}</span>`).join('')}</div>
+          </div>
+          <div class="pro-right">
+            <div class="price-pill ${p.role === 'Plumber' || p.role === 'Massage Therapist' ? 'blue' : ''}">₱${p.price}/hour</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function showScreen(name) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('homeScreen').style.display = 'none';
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      if (name === 'home') {
+        document.getElementById('homeScreen').style.display = 'flex';
+        document.querySelectorAll('.nav-item')[0].classList.add('active');
+      } else if (name === 'search') {
+        document.getElementById('searchScreen').classList.add('active');
+        document.querySelectorAll('.nav-item')[1].classList.add('active');
+        renderPros(pros, 'searchResults');
+      } else if (name === 'bookings') {
+        document.getElementById('bookingsScreen').classList.add('active');
+        document.querySelectorAll('.nav-item')[2].classList.add('active');
+        renderBookings();
+      } else if (name === 'profile') {
+        document.getElementById('profileScreen').classList.add('active');
+        document.querySelectorAll('.nav-item')[3].classList.add('active');
+        renderProfile();
+      } else if (name === 'categories') {
+        document.getElementById('categoriesScreen').classList.add('active');
+      } else if (name === 'detail') document.getElementById('detailScreen').classList.add('active');
+      else if (name === 'booking') document.getElementById('bookingScreen').classList.add('active');
+      else if (name === 'payment') {
+        document.getElementById('paymentScreen').classList.add('active');
+        updateGcashMock();
+      } else if (name === 'success') document.getElementById('successScreen').classList.add('active');
+      else if (name === 'bookingDetail') document.getElementById('bookingDetailScreen').classList.add('active');
+      else if (name === 'review') document.getElementById('reviewScreen').classList.add('active');
+    }
+
+    function openDetail(id) {
+      selectedPro = pros.find(p => p.id === id);
+      document.getElementById('detailTitle').textContent = selectedPro.name;
+      document.getElementById('detailBody').innerHTML = `
+        <div style="text-align:center;margin-bottom:18px;">
+          <img src="${selectedPro.avatar}" style="width:88px;height:88px;border-radius:18px;object-fit:cover;" />
+          <h3 style="margin-top:12px;font-size:17.5px;">${selectedPro.name}</h3>
+          <p style="color:#6B7280;font-size:13.5px;">${selectedPro.role} · ★ ${selectedPro.rating} (${selectedPro.reviews})</p>
+          <div style="margin-top:8px;display:flex;justify-content:center;gap:5px;flex-wrap:wrap;">
+            ${selectedPro.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+          </div>
+        </div>
+        <div class="card">
+          <p style="font-size:13.5px;line-height:1.55;color:#374151;">${selectedPro.bio}</p>
+          <div style="margin-top:14px;" class="row"><span>Rate</span><strong style="color:var(--orange);">₱${selectedPro.price} / hour</strong></div>
+          <div class="row"><span>Distance</span><strong>${selectedPro.distance}</strong></div>
+          <div class="row"><span>Availability</span><strong style="color:#10B981;">${selectedPro.availability}</strong></div>
+        </div>`;
+      showScreen('detail');
+    }
+
+    function goToBooking() {
+      if (!selectedPro) return;
+      document.getElementById('serviceDate').value = new Date().toISOString().split('T')[0];
+      document.getElementById('bookingSummary').innerHTML = `
+        <div style="display:flex;gap:12px;align-items:center;">
+          <img src="${selectedPro.avatar}" style="width:48px;height:48px;border-radius:12px;object-fit:cover;" />
+          <div>
+            <strong style="font-size:14.5px;">${selectedPro.name}</strong>
+            <div style="font-size:12.5px;color:#6B7280;">${selectedPro.role} · ₱${selectedPro.price}/hr</div>
+          </div>
+        </div>`;
+      updateTotal();
+      showScreen('booking');
+    }
+
+    function updateTotal() { currentHours = parseInt(document.getElementById('hours').value); }
+
+    function goToPayment() {
+      const total = selectedPro.price * currentHours;
+      document.getElementById('paymentSummary').innerHTML = `
+        <div class="row"><span>${selectedPro.name} (${selectedPro.role})</span><span>₱${selectedPro.price}/hr</span></div>
+        <div class="row"><span>Duration</span><span>${currentHours} hour${currentHours > 1 ? 's' : ''}</span></div>
+        <div class="row"><span>Service fee</span><span>₱0</span></div>
+        <div class="row total"><span>Total</span><span>₱${total}</span></div>`;
+      document.getElementById('payBtn').textContent = `Pay ₱${total} with GCash`;
+      currentPayMethod = 'gcash';
+      showScreen('payment');
+    }
+
+    function selectPay(el) {
+      document.querySelectorAll('.pay-opt').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+      currentPayMethod = el.querySelector('input').value;
+      const total = selectedPro.price * currentHours;
+      const labels = {
+        gcash: `Pay ₱${total} with GCash`,
+        maya: `Pay ₱${total} with Maya`,
+        card: `Pay ₱${total} with Card`,
+        cod: `Confirm Booking (Pay on Site)`
+      };
+      document.getElementById('payBtn').textContent = labels[currentPayMethod];
+      updateGcashMock();
+    }
+
+    function updateGcashMock() {
+      const mock = document.getElementById('gcashMock');
+      const total = selectedPro ? selectedPro.price * currentHours : 700;
+      document.getElementById('gcashAmount').textContent = `₱${total.toFixed(2)}`;
+
+      // Generate a unique payment reference for this QR
+      const payRef = 'SB' + Date.now().toString().slice(-8) + Math.floor(Math.random() * 90 + 10);
+      document.getElementById('gcashRef').textContent = `Ref: ${payRef}`;
+
+      if (currentPayMethod === 'gcash') {
+        mock.style.display = 'block';
+        generatePaymentQR(total, payRef);
+      } else {
+        mock.style.display = 'none';
+      }
+    }
+
+    /**
+     * Real QR code generation for GCash-style payment payload.
+     * Encodes a structured payment string that scanners can read.
+     * Full error handling: loading state → library → API fallback → error UI + retry.
+     */
+    let lastQRPayload = null; // for retry
+
+    function showQRLoading(container) {
+      container.innerHTML = `
+        <div style="width:132px;height:132px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;">
+          <div style="width:28px;height:28px;border:3px solid #e5e7eb;border-top-color:#007DFF;border-radius:50%;animation:spin 0.7s linear infinite;"></div>
+          <span style="font-size:11px;color:#6B7280;">Generating QR…</span>
+        </div>`;
+    }
+
+    function showQRError(container, message, retryFn) {
+      container.innerHTML = `
+        <div style="width:132px;height:132px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;padding:8px;text-align:center;">
+          <div style="font-size:22px;">⚠️</div>
+          <span style="font-size:11px;color:#991B1B;line-height:1.3;">${message}</span>
+          <button onclick="retryQRGeneration()" style="margin-top:4px;padding:5px 10px;font-size:11px;font-weight:600;background:#007DFF;color:#fff;border:none;border-radius:6px;cursor:pointer;">
+            Retry
+          </button>
+        </div>`;
+    }
+
+    function generatePaymentQR(amount, ref) {
+      const container = document.getElementById('qrContainer');
+      if (!container) return;
+
+      showQRLoading(container);
+
+      // Structured payload (mock of GCash / Instapay-style data)
+      const payload = {
+        type: 'SERVICE_BUDDY_PAYMENT',
+        merchant: 'Service Buddy AI',
+        merchantId: 'SBAI-PH-001',
+        amount: Number(amount).toFixed(2),
+        currency: 'PHP',
+        reference: ref,
+        description: selectedPro
+          ? `${selectedPro.role} service – ${selectedPro.name}`
+          : 'Service booking',
+        timestamp: new Date().toISOString(),
+        callback: 'https://servicebuddy.ai/pay/callback'
+      };
+
+      lastQRPayload = { amount, ref, text: JSON.stringify(payload) };
+      const qrText = lastQRPayload.text;
+
+      // Path 1: qrcode library (CDN)
+      if (typeof QRCode !== 'undefined' && QRCode.toCanvas) {
+        try {
+          QRCode.toCanvas(qrText, {
+            width: 132,
+            margin: 1,
+            color: { dark: '#0A1B36', light: '#FFFFFF' },
+            errorCorrectionLevel: 'M'
+          }, function (err, canvas) {
+            if (err || !canvas) {
+              console.warn('[QR] Library failed:', err);
+              fallbackQR(qrText, container);
+              return;
+            }
+            canvas.style.borderRadius = '4px';
+            container.innerHTML = '';
+            container.appendChild(canvas);
+          });
+        } catch (e) {
+          console.warn('[QR] Library exception:', e);
+          fallbackQR(qrText, container);
+        }
+        return;
+      }
+
+      // Path 2: library not available → API fallback
+      fallbackQR(qrText, container);
+    }
+
+    function fallbackQR(text, container) {
+      if (!container) return;
+
+      const img = document.createElement('img');
+      img.alt = 'Payment QR Code';
+      img.width = 132;
+      img.height = 132;
+      img.style.borderRadius = '4px';
+      img.style.display = 'block';
+
+      // Timeout so we don't hang forever on network issues
+      const timeoutId = setTimeout(() => {
+        img.onload = null;
+        img.onerror = null;
+        showQRError(container, 'QR timed out. Check connection.', retryQRGeneration);
+      }, 8000);
+
+      img.onload = function () {
+        clearTimeout(timeoutId);
+        container.innerHTML = '';
+        container.appendChild(img);
+      };
+
+      img.onerror = function () {
+        clearTimeout(timeoutId);
+        console.warn('[QR] Image API failed');
+        // Last-resort: pure CSS placeholder that still shows the ref
+        showQRError(container, 'Could not generate QR. Try again.', retryQRGeneration);
+      };
+
+      try {
+        const encoded = encodeURIComponent(text);
+        // Guard against extremely long payloads
+        if (encoded.length > 2000) {
+          clearTimeout(timeoutId);
+          showQRError(container, 'Payload too large for QR.', retryQRGeneration);
+          return;
+        }
+        img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=132x132&data=' + encoded + '&color=0A1B36&bgcolor=FFFFFF&margin=1';
+        // Keep loading state visible until onload/onerror
+      } catch (e) {
+        clearTimeout(timeoutId);
+        console.warn('[QR] Fallback exception:', e);
+        showQRError(container, 'QR generation error.', retryQRGeneration);
+      }
+    }
+
+    function retryQRGeneration() {
+      if (!lastQRPayload) {
+        toast('Nothing to retry');
+        return;
+      }
+      const container = document.getElementById('qrContainer');
+      if (!container) return;
+      showQRLoading(container);
+      // Small delay so user sees the loading state
+      setTimeout(() => {
+        generatePaymentQR(lastQRPayload.amount, lastQRPayload.ref);
+      }, 300);
+    }
+
+    const STATUS_FLOW = ['Requested', 'Accepted', 'En route', 'In progress', 'Completed'];
+
+    function processPayment() {
+      const btn = document.getElementById('payBtn');
+      const original = btn.textContent;
+      btn.textContent = 'Processing…';
+      btn.disabled = true;
+
+      let ref = document.getElementById('gcashRef')?.textContent?.replace('Ref: ', '') || null;
+      if (!ref || ref === 'SB-PENDING') {
+        ref = 'SB-' + new Date().toISOString().slice(0,10).replace(/-/g,'') + '-' + Math.floor(1000 + Math.random()*9000);
+      }
+
+      setTimeout(() => {
+        document.getElementById('refCode').textContent = ref;
+        const booking = {
+          id: Date.now(),
+          pro: selectedPro,
+          hours: currentHours,
+          total: selectedPro.price * currentHours,
+          ref,
+          date: document.getElementById('serviceDate').value,
+          status: 'Requested',
+          statusIndex: 0,
+          review: null,
+          createdAt: new Date().toISOString()
+        };
+        bookings.unshift(booking);
+        saveBookings();
+        btn.textContent = original;
+        btn.disabled = false;
+        showScreen('success');
+        toast(currentPayMethod === 'cod' ? 'Booking requested!' : 'Payment successful!');
+        // Simulate pro accepting after a short delay
+        setTimeout(() => advanceBookingStatus(booking.id, 'Accepted'), 4000);
+      }, 1600);
+    }
+
+    function saveBookings() {
+      try { localStorage.setItem('sb_bookings', JSON.stringify(bookings)); } catch (e) {}
+    }
+
+    function loadBookings() {
+      try {
+        const raw = localStorage.getItem('sb_bookings');
+        if (raw) bookings = JSON.parse(raw);
+      } catch (e) {}
+    }
+
+    function statusClass(status) {
+      if (status === 'Requested') return 'pending';
+      if (status === 'Accepted') return '';
+      if (status === 'En route') return 'enroute';
+      if (status === 'In progress') return 'active';
+      if (status === 'Completed') return 'done';
+      if (status === 'Cancelled') return 'cancelled';
+      return '';
+    }
+
+    function renderBookings() {
+      const el = document.getElementById('bookingsList');
+      if (!bookings.length) {
+        el.innerHTML = `<div style="text-align:center;padding:48px 20px;color:#9CA3AF;"><div style="font-size:40px;margin-bottom:12px;">📅</div><p>No bookings yet. Book a pro to get started!</p></div>`;
+        return;
+      }
+      el.innerHTML = bookings.map(b => `
+        <div class="booking-item" onclick="openBookingDetail(${b.id})">
+          <img src="${b.pro.avatar}" style="width:46px;height:46px;border-radius:11px;object-fit:cover;" />
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:600;font-size:13.5px;">${b.pro.name} · ${b.pro.role}</div>
+            <div style="font-size:12px;color:#6B7280;">${b.date} · ${b.hours}h · ₱${b.total}</div>
+            <div style="font-size:11px;color:#9CA3AF;margin-top:1px;">${b.ref}</div>
+          </div>
+          <span class="b-status ${statusClass(b.status)}">${b.status}</span>
+        </div>`).join('');
+    }
+
+    function openBookingDetail(id) {
+      const b = bookings.find(x => x.id === id);
+      if (!b) return;
+      window._currentBookingId = id;
+      const idx = STATUS_FLOW.indexOf(b.status);
+      const steps = STATUS_FLOW.map((label, i) => {
+        let cls = '';
+        if (b.status === 'Cancelled') cls = i === 0 ? 'done' : '';
+        else if (i < idx) cls = 'done';
+        else if (i === idx) cls = 'current';
+        return `
+          <div class="tl-step ${cls}">
+            <div class="tl-dot">${i < idx || b.status === 'Completed' ? '✓' : i + 1}</div>
+            <div class="tl-line"></div>
+            <div>
+              <div class="tl-label">${label}</div>
+              <div class="tl-sub">${i === idx ? 'Current status' : (i < idx ? 'Done' : 'Waiting')}</div>
+            </div>
+          </div>`;
+      }).join('');
+
+      let actions = '';
+      if (b.status === 'Requested') {
+        actions = `
+          <button class="btn-full" style="margin-bottom:8px;" onclick="advanceBookingStatus(${b.id},'Accepted')">Simulate: Pro Accepts</button>
+          <button class="btn-full" style="background:#EF4444;box-shadow:none;" onclick="cancelBooking(${b.id})">Cancel Booking</button>`;
+      } else if (b.status === 'Accepted') {
+        actions = `
+          <button class="btn-full" style="margin-bottom:8px;" onclick="advanceBookingStatus(${b.id},'En route')">Simulate: Pro En Route</button>
+          <button class="btn-full" style="background:#EF4444;box-shadow:none;" onclick="cancelBooking(${b.id})">Cancel Booking</button>`;
+      } else if (b.status === 'En route') {
+        actions = `<button class="btn-full" onclick="advanceBookingStatus(${b.id},'In progress')">Simulate: Start Job</button>`;
+      } else if (b.status === 'In progress') {
+        actions = `<button class="btn-full" onclick="advanceBookingStatus(${b.id},'Completed')">Mark Completed</button>`;
+      } else if (b.status === 'Completed' && !b.review) {
+        actions = `<button class="btn-full" onclick="openReview(${b.id})">Leave a Review</button>`;
+      } else if (b.status === 'Completed' && b.review) {
+        actions = `<div class="card" style="text-align:center;"><div style="color:#F59E0B;font-size:18px;">${'★'.repeat(b.review.stars)}${'☆'.repeat(5-b.review.stars)}</div><p style="font-size:13px;color:#6B7280;margin-top:6px;">${b.review.comment || 'No comment'}</p></div>`;
+      }
+
+      document.getElementById('bookingDetailBody').innerHTML = `
+        <div class="card">
+          <div style="display:flex;gap:12px;align-items:center;">
+            <img src="${b.pro.avatar}" style="width:52px;height:52px;border-radius:12px;object-fit:cover;" />
+            <div>
+              <strong>${b.pro.name}</strong>
+              <div style="font-size:12.5px;color:#6B7280;">${b.pro.role} · ₱${b.total}</div>
+              <div style="font-size:11px;color:#9CA3AF;">${b.ref}</div>
+            </div>
+          </div>
+        </div>
+        <div class="sec-head"><h2 style="font-size:14px;">Status timeline</h2></div>
+        <div class="card"><div class="timeline">${steps}</div></div>
+        ${b.status === 'Cancelled' ? '<div class="card" style="color:#B91C1C;font-size:13px;">This booking was cancelled.</div>' : ''}
+        <div style="margin-top:12px;">${actions}</div>
+      `;
+      showScreen('bookingDetail');
+    }
+
+    function advanceBookingStatus(id, nextStatus) {
+      const b = bookings.find(x => x.id === id);
+      if (!b || b.status === 'Cancelled') return;
+      b.status = nextStatus;
+      b.statusIndex = STATUS_FLOW.indexOf(nextStatus);
+      saveBookings();
+      toast(`Status: ${nextStatus}`);
+      if (document.getElementById('bookingDetailScreen').classList.contains('active')) {
+        openBookingDetail(id);
+      }
+      renderBookings();
+      // Auto-advance simulation chain for demo
+      if (nextStatus === 'Accepted') setTimeout(() => advanceBookingStatus(id, 'En route'), 5000);
+      else if (nextStatus === 'En route') setTimeout(() => advanceBookingStatus(id, 'In progress'), 5000);
+    }
+
+    function cancelBooking(id) {
+      const b = bookings.find(x => x.id === id);
+      if (!b) return;
+      if (!confirm('Cancel this booking?')) return;
+      b.status = 'Cancelled';
+      saveBookings();
+      toast('Booking cancelled');
+      openBookingDetail(id);
+      renderBookings();
+    }
+
+    let reviewStars = 5;
+    let reviewBookingId = null;
+
+    function openReview(id) {
+      const b = bookings.find(x => x.id === id);
+      if (!b) return;
+      reviewBookingId = id;
+      reviewStars = 5;
+      document.getElementById('reviewAvatar').src = b.pro.avatar;
+      document.getElementById('reviewProName').textContent = b.pro.name + ' · ' + b.pro.role;
+      document.getElementById('reviewComment').value = '';
+      setReviewStars(5);
+      showScreen('review');
+    }
+
+    function setReviewStars(n) {
+      reviewStars = n;
+      document.querySelectorAll('#starPick button').forEach(btn => {
+        btn.classList.toggle('on', parseInt(btn.dataset.v) <= n);
+      });
+    }
+
+    function submitReview() {
+      const b = bookings.find(x => x.id === reviewBookingId);
+      if (!b) return;
+      b.review = {
+        stars: reviewStars,
+        comment: document.getElementById('reviewComment').value.trim()
+      };
+      saveBookings();
+      toast('Thanks for your review!');
+      showScreen('bookings');
+      renderBookings();
+    }
+
+    function sortPros(mode) {
+      let list = [...pros];
+      if (mode === 'distance') {
+        list.sort((a, b) => parseFloat(a.distance) - parseFloat(b.distance));
+      } else if (mode === 'rating') {
+        list.sort((a, b) => b.rating - a.rating);
+      } else if (mode === 'price') {
+        list.sort((a, b) => a.price - b.price);
+      }
+      // mode === 'ai' keeps original order
+      document.querySelectorAll('.sort-chip').forEach(c => c.classList.remove('active'));
+      const chip = document.querySelector(`.sort-chip[data-sort="${mode}"]`);
+      if (chip) chip.classList.add('active');
+      renderPros(list, 'proList');
+      const labels = { ai: 'AI recommended', distance: 'Nearest first', rating: 'Top rated', price: 'Lowest price' };
+      toast(labels[mode] || 'Sorted');
+    }
+
+    function startAISearch() {
+      document.getElementById('aiOverlay').classList.add('active');
+      setTimeout(() => {
+        document.getElementById('aiOverlay').classList.remove('active');
+        toast('Found top matches near you');
+        renderPros(pros.slice(0, 5), 'proList');
+      }, 2000);
+    }
+
+    function filterCat(role) {
+      const filtered = pros.filter(p => p.role === role || p.role.includes(role.split(' / ')[0]));
+      renderPros(filtered.length ? filtered : pros, 'proList');
+      toast(`Showing ${role}`);
+      showScreen('home');
+    }
+
+    function filterSearch() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      renderPros(pros.filter(p =>
+        p.name.toLowerCase().includes(q) || p.role.toLowerCase().includes(q)
+      ), 'searchResults');
+    }
+
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    // Init
+    // ========== ADMIN CMS ==========
+    const ADMIN_PIN = '888833981';
+    let adminUnlocked = sessionStorage.getItem('sb_admin') === '1';
+    let pinBuffer = '';
+
+    function openAdminDrawer() {
+      if (!adminUnlocked) {
+        pinBuffer = '';
+        updatePinDots();
+        document.getElementById('pinError').textContent = '';
+        document.getElementById('adminPinScreen').classList.add('active');
+        return;
+      }
+      document.getElementById('adminDrawer').classList.add('active');
+    }
+
+    function closeAdminDrawer() {
+      document.getElementById('adminDrawer').classList.remove('active');
+    }
+
+    function closeAdminPin() {
+      document.getElementById('adminPinScreen').classList.remove('active');
+      pinBuffer = '';
+      updatePinDots();
+    }
+
+    function closeAdminCms() {
+      document.getElementById('adminCmsScreen').classList.remove('active');
+      closeAdminDrawer();
+    }
+
+    function updatePinDots() {
+      const dots = document.querySelectorAll('#pinDots .pin-dot');
+      dots.forEach((d, i) => {
+        d.classList.toggle('filled', i < pinBuffer.length);
+      });
+    }
+
+    function pinPress(digit) {
+      if (pinBuffer.length >= 9) return;
+      pinBuffer += digit;
+      updatePinDots();
+      document.getElementById('pinError').textContent = '';
+      if (pinBuffer.length === 9) {
+        setTimeout(checkPin, 180);
+      }
+    }
+
+    function pinBack() {
+      pinBuffer = pinBuffer.slice(0, -1);
+      updatePinDots();
+      document.getElementById('pinError').textContent = '';
+    }
+
+    function checkPin() {
+      if (pinBuffer === ADMIN_PIN) {
+        adminUnlocked = true;
+        sessionStorage.setItem('sb_admin', '1');
+        document.getElementById('adminPinScreen').classList.remove('active');
+        pinBuffer = '';
+        updatePinDots();
+        toast('Admin unlocked');
+        document.getElementById('adminDrawer').classList.add('active');
+      } else {
+        document.getElementById('pinError').textContent = 'Incorrect PIN';
+        pinBuffer = '';
+        updatePinDots();
+      }
+    }
+
+    function adminLogout() {
+      adminUnlocked = false;
+      sessionStorage.removeItem('sb_admin');
+      closeAdminDrawer();
+      closeAdminCms();
+      toast('Admin logged out');
+    }
+
+    function openAdminSection(section) {
+      closeAdminDrawer();
+      document.getElementById('adminCmsScreen').classList.add('active');
+      const titles = {
+        dashboard: 'Dashboard',
+        categories: 'Categories',
+        pros: 'Service Pros',
+        bookings: 'Bookings',
+        payments: 'Payments'
+      };
+      document.getElementById('adminTitle').textContent = titles[section] || 'Admin';
+      const body = document.getElementById('adminBody');
+
+      if (section === 'dashboard') {
+        body.innerHTML = `
+          <div class="admin-stat-grid">
+            <div class="admin-stat"><div class="num">${categories.length}</div><div class="label">Categories</div></div>
+            <div class="admin-stat"><div class="num">${pros.length}</div><div class="label">Active Pros</div></div>
+            <div class="admin-stat"><div class="num">${bookings.length}</div><div class="label">Bookings</div></div>
+            <div class="admin-stat"><div class="num">₱${bookings.reduce((s,b)=>s+(b.total||0),0)}</div><div class="label">Revenue</div></div>
+          </div>
+          <div class="sec-head"><h2 style="font-size:14px;">Recent activity</h2></div>
+          <div class="admin-table">
+            ${bookings.length ? bookings.slice(0,5).map(b => `
+              <div class="admin-row">
+                <div style="flex:1;">
+                  <div>${b.pro.name} · ${b.pro.role}</div>
+                  <div class="muted">${b.ref} · ₱${b.total}</div>
+                </div>
+                <span class="admin-badge">${b.status}</span>
+              </div>
+            `).join('') : '<div class="admin-row"><span class="muted">No bookings yet</span></div>'}
+          </div>`;
+      } else if (section === 'categories') {
+        body.innerHTML = `
+          <div class="admin-table">
+            ${categories.map((c,i) => `
+              <div class="admin-row">
+                <span style="font-size:18px;width:28px;">${c.icon}</span>
+                <div style="flex:1;">
+                  <div>${c.name}</div>
+                  <div class="muted">#${i+1}</div>
+                </div>
+                <span class="admin-badge">Active</span>
+              </div>
+            `).join('')}
+          </div>`;
+      } else if (section === 'pros') {
+        body.innerHTML = `
+          <div class="admin-table">
+            ${pros.map(p => `
+              <div class="admin-row">
+                <img src="${p.avatar}" style="width:36px;height:36px;border-radius:8px;object-fit:cover;" />
+                <div style="flex:1;min-width:0;">
+                  <div>${p.name} · ${p.role}</div>
+                  <div class="muted">★ ${p.rating} · ₱${p.price}/hr · ${p.distance}</div>
+                </div>
+                ${p.verified ? '<span class="admin-badge">Verified</span>' : '<span class="admin-badge" style="background:#FEF3C7;color:#92400E;">Pending</span>'}
+              </div>
+            `).join('')}
+          </div>`;
+      } else if (section === 'bookings') {
+        body.innerHTML = `
+          <div class="admin-table">
+            ${bookings.length ? bookings.map(b => `
+              <div class="admin-row">
+                <div style="flex:1;">
+                  <div>${b.pro.name} · ${b.pro.role}</div>
+                  <div class="muted">${b.date} · ${b.hours}h · ${b.ref} · ${b.status}</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-weight:700;">₱${b.total}</div>
+                  ${b.status !== 'Cancelled' && b.status !== 'Completed' ? `<button onclick="event.stopPropagation();cancelBooking(${b.id});openAdminSection('bookings')" style="margin-top:4px;font-size:11px;padding:4px 8px;border:none;border-radius:6px;background:#FEE2E2;color:#B91C1C;cursor:pointer;">Cancel</button>` : `<span class="admin-badge ${b.status==='Cancelled'?'':' '}">${b.status}</span>`}
+                </div>
+              </div>
+            `).join('') : '<div class="admin-row"><span class="muted">No bookings yet — create one from the app</span></div>'}
+          </div>`;
+      } else if (section === 'payments') {
+        const total = bookings.reduce((s,b)=>s+(b.total||0),0);
+        body.innerHTML = `
+          <div class="admin-stat-grid">
+            <div class="admin-stat"><div class="num">₱${total}</div><div class="label">Total collected</div></div>
+            <div class="admin-stat"><div class="num">${bookings.length}</div><div class="label">Transactions</div></div>
+          </div>
+          <div class="admin-table">
+            ${bookings.length ? bookings.map(b => `
+              <div class="admin-row">
+                <div style="flex:1;">
+                  <div>${b.ref}</div>
+                  <div class="muted">${b.pro.name} · GCash / Card</div>
+                </div>
+                <div style="font-weight:700;color:#FF6B00;">₱${b.total}</div>
+              </div>
+            `).join('') : '<div class="admin-row"><span class="muted">No payments yet</span></div>'}
+          </div>`;
+      }
+    }
+
+    loadAuth();
+    loadBookings();
+    renderCategories();
+    renderPros(pros.slice(0, 6), 'proList');
+    renderProfile();
+  </script>
+<script src="merchant.js"></script></body>
+</html>

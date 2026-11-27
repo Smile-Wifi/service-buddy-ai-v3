@@ -1,0 +1,87 @@
+/* Service Buddy - Shared Login, No PIN, Improved Dashboard v3 */
+(function(){
+  const MK={merchants:'sb_merchants_v1',me:'sb_merchant_me_v1',bookings:'sb_bookings_v2',services:'sb_services_v1'};
+  const read=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}};
+  const write=(k,v)=>{localStorage.setItem(k,JSON.stringify(v));try{new BroadcastChannel('sb-live').postMessage({t:Date.now()});}catch(e){}};
+  const getMe=()=>read(MK.me,null), getServices=()=>read(MK.services,[]), getBookings=()=>read(MK.bookings,[]);
+  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const uid=()=>'B'+Date.now().toString(36)+Math.floor(Math.random()*999);
+  const val=id=>(document.getElementById(id)?.value||'').trim();
+  const css=document.createElement('style'); css.textContent='.sb-fab{position:fixed;right:16px;bottom:96px;z-index:9999;background:#FF6B00;color:#fff;border:0;border-radius:999px;padding:14px 18px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}.sb-overlay{position:fixed;inset:0;background:rgba(5,15,35,.6);z-index:10000;display:none;overflow:auto;padding:16px}.sb-overlay.open{display:block}.sb-card{background:#F8FAFC;border-radius:18px;max-width:620px;margin:20px auto;padding:0;overflow:hidden}.sb-pad{padding:20px}.sb-top{background:#0A1B36;color:#fff;padding:20px;display:flex;gap:14px;align-items:center}.sb-input,.sb-select,.sb-text{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0;font-size:15px;box-sizing:border-box;background:#fff}.sb-btn{background:#0A1B36;color:#fff;border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer;min-height:44px}.sb-btn.orange{background:#FF6B00}.sb-btn.green{background:#16A34A}.sb-btn.red{background:#DC2626}.sb-btn.ghost{background:#E2E8F0;color:#0A1B36}.sb-btn.white{background:#fff;color:#0A1B36}.sb-row{display:flex;gap:8px;flex-wrap:wrap}.sb-row>*{flex:1}.sb-item{background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:12px;margin:8px 0}.sb-avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;background:#fff;border:3px solid #FF6B00}.sb-gallery{display:flex;gap:8px;flex-wrap:wrap}.sb-gallery img{width:96px;height:96px;object-fit:cover;border-radius:10px}.sb-badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#FEF3C7}.sb-badge.accepted{background:#D1FAE5}.sb-badge.denied{background:#FEE2E2}.sb-nav{display:flex;gap:6px;flex-wrap:wrap;background:#fff;padding:10px;border-bottom:1px solid #E5E7EB}.sb-nav button{flex:1}.sb-stat{background:#fff;border-radius:12px;padding:14px;text-align:center;border:1px solid #E5E7EB}.sb-stat b{font-size:22px;display:block}.sb-stat span{font-size:12px;color:#64748B}';
+  document.head.appendChild(css);
+  const fab=document.createElement('button'); fab.className='sb-fab'; fab.textContent='Merchant / Services'; fab.onclick=()=>openMerchant(); document.body.appendChild(fab);
+  const overlay=document.createElement('div'); overlay.className='sb-overlay'; overlay.id='sbMerchantOverlay'; overlay.innerHTML='<div class="sb-card" id="sbMerchantCard"></div>'; overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.classList.remove('open');}); document.body.appendChild(overlay);
+  const card=()=>document.getElementById('sbMerchantCard');
+  function fileURL(f){return new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(f);});}
+  function openMerchant(){ const me=getMe(); if(me)renderDashboard(); else renderAuth(); overlay.classList.add('open'); }
+  /* SHARED LOGIN - NO PIN, NO SEPARATE ADMIN LOGIN */
+  function renderAuth(){
+    card().innerHTML=`<div class="sb-top"><div><h2 style="margin:0">Shared Login</h2><p style="margin:4px 0 0;opacity:.8">One login for Admin + Merchant - No PIN</p></div></div><div class="sb-pad"><div id="sbAuthBody"></div><button class="sb-btn ghost" style="width:100%;margin-top:8px" onclick="document.getElementById('sbMerchantOverlay').classList.remove('open')">Close</button></div>`;
+    document.getElementById('sbAuthBody').innerHTML=`<label>Email</label><input class="sb-input" id="mEmail" placeholder="Email"><label>Password</label><input class="sb-input" id="mPass" type="password" placeholder="Password"><div style="background:#FFF7ED;border:1px solid #FDBA74;border-radius:10px;padding:10px;font-size:13px;line-height:1.6"><b>Admin:</b> any email + <b>admin123</b><br><b>Merchant Demo:</b> any email + <b>demo123</b><br><b>Your account:</b> your email + your password</div><button class="sb-btn orange" style="width:100%;margin-top:10px" onclick="SB_M.doLogin()">Login</button><button class="sb-btn ghost" style="width:100%;margin-top:8px" onclick="SB_M.registerTab()">Create Merchant Account</button><p id="mErr" style="color:red"></p>`;
+  }
+  function registerTab(){
+    const cats=(typeof categories!=='undefined'?categories.map(c=>'<option>'+esc(c.name)+'</option>').join(''):'');
+    document.getElementById('sbAuthBody').innerHTML=`<input class="sb-input" id="mName" placeholder="Business / Full name"><input class="sb-input" id="mEmail" placeholder="Email"><input class="sb-input" id="mPhone" placeholder="Phone / GCash"><select class="sb-select" id="mCat"><option value="">Select category</option>${cats}</select><input class="sb-input" id="mPass" type="password" placeholder="Create password (no PIN needed)"><input class="sb-input" id="mPrice" type="number" placeholder="Starting price PHP"><button class="sb-btn orange" style="width:100%" onclick="SB_M.doRegister()">Create Account</button><p id="mErr" style="color:red"></p>`;
+  }
+  function doRegister(){
+    const name=val('mName'),email=val('mEmail'),phone=val('mPhone'),cat=val('mCat'),pass=val('mPass'),price=val('mPrice');
+    if(!name||!email||!pass||!cat){document.getElementById('mErr').textContent='Fill name, email, password, category';return;}
+    const list=read(MK.merchants,[]); if(list.find(x=>x.email===email)){document.getElementById('mErr').textContent='Email already used - login';return;}
+    const m={id:uid(),name,email,phone,category:cat,pass,price:Number(price||0),bio:'',avatar:'',gallery:[],role:'merchant',createdAt:new Date().toISOString()};
+    list.push(m); write(MK.merchants,list); write(MK.me,m); renderDashboard();
+  }
+  function doLogin(){
+    const email=val('mEmail'),pass=val('mPass');
+    if(pass==='admin123'){ write(MK.me,{id:'admin-1',name:'Admin',email:email||'admin@servicebuddy.ph',phone:'',category:'Admin',role:'admin',price:0,bio:'System Admin',avatar:'',gallery:[]}); renderDashboard(); return; }
+    if(pass==='demo123'){ let list=read(MK.merchants,[]); let m=list.find(x=>x.email==='demo@servicebuddy.ph'); if(!m){m={id:'demo-1',name:'Demo Merchant',email:'demo@servicebuddy.ph',phone:'0917-000-0000',category:'House Cleaning',pass:'demo123',price:300,bio:'Demo merchant - demo123',avatar:'',gallery:[],role:'merchant'};list.push(m);write(MK.merchants,list);} m.role='merchant'; write(MK.me,m); renderDashboard(); return; }
+    const m=read(MK.merchants,[]).find(x=>x.email===email&&x.pass===pass);
+    if(!m){document.getElementById('mErr').textContent='Wrong email/password. Try admin123 or demo123';return;}
+    m.role='merchant'; write(MK.me,m); renderDashboard();
+  }
+  /* IMPROVED DASHBOARD */
+  function profileNav(){
+    const me=getMe(), isAdmin=me&&me.role==='admin';
+    return `<div class="sb-nav"><button class="sb-btn ghost" onclick="SB_M.goHome()">Home</button><button class="sb-btn ghost" onclick="SB_M.tab('profile')">Profile</button><button class="sb-btn ghost" onclick="SB_M.tab('services')">Services</button><button class="sb-btn ghost" onclick="SB_M.tab('bookings')">Bookings</button>${isAdmin?'<button class="sb-btn orange" onclick="SB_M.tab(\'admin\')">Admin Panel</button>':''}<button class="sb-btn ghost" onclick="SB_M.viewPublic()">Live Services</button></div>`;
+  }
+  function goHome(){ overlay.classList.remove('open'); try{showScreen('home');}catch(e){window.scrollTo(0,0);} }
+  function renderDashboard(){
+    const me=getMe(); if(!me){renderAuth();return;}
+    const isAdmin=me.role==='admin';
+    const myS=isAdmin?getServices():getServices().filter(s=>s.merchantId===me.id);
+    const myB=isAdmin?getBookings():getBookings().filter(b=>b.merchantId===me.id);
+    const pending=myB.filter(b=>b.status==='pending').length, accepted=myB.filter(b=>b.status==='accepted').length;
+    const revenue=myB.filter(b=>b.status==='accepted').reduce((a,b)=>a+(Number(b.price)||0),0);
+    card().innerHTML=`<div class="sb-top"><img class="sb-avatar" src="${me.avatar||'https://i.pravatar.cc/150?img=12'}"><div style="flex:1"><h2 style="margin:0">${esc(me.name)} ${isAdmin?'- ADMIN':''}</h2><p style="margin:4px 0 0;opacity:.85;font-size:13px">${esc(me.category)} | ${esc(me.email)} | ${esc(me.phone||'')}</p></div><label style="font-size:12px;background:#FF6B00;padding:8px 10px;border-radius:8px;cursor:pointer">Change Pic<input type="file" id="mAvatar" accept="image/*" hidden onchange="SB_M.uploadAvatar()"></label></div>${profileNav()}<div class="sb-pad"><div class="sb-row"><div class="sb-stat"><b>${pending}</b><span>Pending</span></div><div class="sb-stat"><b>${accepted}</b><span>Accepted</span></div><div class="sb-stat"><b>P${revenue}</b><span>Revenue</span></div><div class="sb-stat"><b>${myS.length}</b><span>Services</span></div></div><div id="sbTabBody"></div><div class="sb-row" style="margin-top:14px"><button class="sb-btn ghost" onclick="SB_M.logout()">Logout</button><button class="sb-btn ghost" onclick="document.getElementById('sbMerchantOverlay').classList.remove('open')">Close</button></div><p style="font-size:12px;color:#888">Live update: opens in 2 tabs, accept in one, other updates.</p></div>`;
+    tab(isAdmin?'admin':'bookings');
+  }
+  function tab(name){
+    const me=getMe(); if(!me)return; const body=document.getElementById('sbTabBody'); if(!body)return;
+    if(name==='profile'){
+      body.innerHTML=`<h3>Profile</h3><input class="sb-input" id="pName" value="${esc(me.name)}"><input class="sb-input" id="pPhone" value="${esc(me.phone||'')}" placeholder="Phone / GCash"><input class="sb-input" id="pPrice" type="number" value="${me.price||0}"><textarea class="sb-text" id="pBio" rows="3">${esc(me.bio||'')}</textarea><button class="sb-btn green" onclick="SB_M.saveProfile()">Save Profile</button><h3>Image Gallery</h3><input type="file" id="mGallery" accept="image/*" multiple><button class="sb-btn" onclick="SB_M.uploadGallery()">Upload Photos</button><div class="sb-gallery" style="margin-top:10px">${(me.gallery||[]).map((g,i)=>'<div><img src="'+g+'"><br><button class="sb-btn red" onclick="SB_M.delGallery('+i+')">Delete</button></div>').join('')||'<p>No photos</p>'}</div>`;
+    }
+    if(name==='services'){
+      const list=getServices().filter(s=>me.role==='admin'||s.merchantId===me.id);
+      body.innerHTML=`<h3>Add Service</h3><input class="sb-input" id="sTitle" placeholder="Service title"><input class="sb-input" id="sPrice" type="number" placeholder="Price PHP"><textarea class="sb-text" id="sDesc" rows="2" placeholder="Description"></textarea><input type="file" id="sGallery" accept="image/*" multiple><button class="sb-btn orange" onclick="SB_M.addService()">Add Service</button><h3>My Services</h3>${list.map(s=>'<div class="sb-item"><b>'+esc(s.title)+'</b> by '+esc(s.merchantName)+' - P'+esc(s.price)+'<br>'+esc(s.desc||'')+'<div class="sb-gallery">'+(s.gallery||[]).map(g=>'<img src="'+g+'">').join('')+'</div><button class="sb-btn red" onclick="SB_M.delService(\''+s.id+'\')">Delete</button></div>').join('')||'<p>No services</p>'}`;
+    }
+    if(name==='bookings'||name==='admin'){
+      const list=(name==='admin'||me.role==='admin')?getBookings().slice().reverse():getBookings().filter(b=>b.merchantId===me.id).slice().reverse();
+      const merchants=read(MK.merchants,[]);
+      body.innerHTML=`<h3>${name==='admin'?'Admin Panel - All Data':'Bookings - Accept / Deny'}</h3>${name==='admin'?'<h4>Merchants ('+merchants.length+')</h4>'+merchants.map(m=>'<div class="sb-item"><b>'+esc(m.name)+'</b> - '+esc(m.category)+' - '+esc(m.email)+' - P'+esc(m.price)+'</div>').join(''):''}`+(list.map(b=>`<div class="sb-item"><b>${esc(b.customerName||'Customer')}</b> <span class="sb-badge ${b.status}">${esc(b.status)}</span><br>Merchant: ${esc(b.merchantName)} | Service: ${esc(b.serviceTitle||'')} | P${esc(b.price)} | ${esc(b.date||'')}<br>Note: ${esc(b.note||'')} | Phone: ${esc(b.customerPhone||'')}<br>${b.status==='pending'?'<div class="sb-row"><button class="sb-btn green" onclick="SB_M.setBooking(\''+b.id+'\',\'accepted\')">Accept</button><button class="sb-btn red" onclick="SB_M.setBooking(\''+b.id+'\',\'denied\')">Deny</button></div>':''}</div>`).join('')||'<p>No bookings yet</p>');
+    }
+  }
+  function saveProfile(){ const me=getMe(); me.name=val('pName'); me.phone=val('pPhone'); me.price=Number(val('pPrice')||0); me.bio=val('pBio'); persistMe(me); alert('Profile saved'); renderDashboard(); }
+  function persistMe(me){ write(MK.me,me); if(me.role==='admin')return; const list=read(MK.merchants,[]); const i=list.findIndex(x=>x.id===me.id); if(i>=0){list[i]=me;write(MK.merchants,list);} }
+  async function uploadAvatar(){ const f=document.getElementById('mAvatar').files[0]; if(!f)return; const me=getMe(); me.avatar=await fileURL(f); persistMe(me); renderDashboard(); }
+  async function uploadGallery(){ const files=Array.from(document.getElementById('mGallery').files||[]); const urls=[]; for(const f of files)urls.push(await fileURL(f)); const me=getMe(); me.gallery=(me.gallery||[]).concat(urls); persistMe(me); renderDashboard(); }
+  function delGallery(i){ const me=getMe(); me.gallery.splice(i,1); persistMe(me); renderDashboard(); }
+  async function addService(){ const me=getMe(); const title=val('sTitle'),price=val('sPrice'),desc=val('sDesc'); if(!title||!price){alert('Need title + price');return;} const files=Array.from(document.getElementById('sGallery').files||[]); const gal=[]; for(const f of files)gal.push(await fileURL(f)); const list=getServices(); list.push({id:uid(),merchantId:me.id,merchantName:me.name,category:me.category,title,price:Number(price),desc,gallery:gal}); write(MK.services,list); renderDashboard(); tab('services'); }
+  function delService(id){ write(MK.services,getServices().filter(s=>s.id!==id)); renderDashboard(); tab('services'); }
+  function setBooking(id,status){ const list=getBookings(); const b=list.find(x=>x.id===id); if(!b)return; b.status=status; b.updatedAt=new Date().toISOString(); write(MK.bookings,list); renderDashboard(); }
+  function logout(){ localStorage.removeItem(MK.me); renderAuth(); }
+  function viewPublic(){ const services=getServices(); const html=services.map(s=>'<div class="sb-item"><b>'+esc(s.title)+'</b> by '+esc(s.merchantName)+' - P'+esc(s.price)+'<br>'+esc(s.desc||'')+'<div class="sb-gallery">'+(s.gallery||[]).map(g=>'<img src="'+g+'">').join('')+'</div><button class="sb-btn orange" onclick="SB_M.bookService(\''+s.id+'\')">Book This Service</button></div>').join('')||'<p>No merchant services yet</p>'; card().innerHTML='<div class="sb-top"><h2 style="margin:0">Live Services</h2></div><div class="sb-pad">'+html+'<h3>My Booking Status (live)</h3><div id="sbMyBookings"></div><button class="sb-btn ghost" onclick="document.getElementById(\'sbMerchantOverlay\').classList.remove(\'open\')">Close</button></div>'; overlay.classList.add('open'); renderMyBookings(); }
+  function renderMyBookings(){ const el=document.getElementById('sbMyBookings'); if(!el)return; const my=read('sb_my_bookings_v1',[]); const all=getBookings(); el.innerHTML=my.map(id=>{const b=all.find(x=>x.id===id); if(!b)return ''; return '<div class="sb-item"><b>'+esc(b.serviceTitle)+'</b> - <span class="sb-badge '+b.status+'">'+esc(b.status)+'</span><br>Merchant: '+esc(b.merchantName)+' | P'+esc(b.price)+' | '+esc(b.date||'')+'</div>';}).join('')||'<p>No bookings yet</p>'; }
+  function bookService(sid){ const s=getServices().find(x=>x.id===sid); if(!s)return; const name=prompt('Your name:','Guest'); if(!name)return; const phone=prompt('Your phone:',''); const date=prompt('Preferred date:',new Date().toISOString().slice(0,10)); const note=prompt('Note:',''); const b={id:uid(),merchantId:s.merchantId,merchantName:s.merchantName,serviceId:s.id,serviceTitle:s.title,category:s.category,price:s.price,customerName:name,customerPhone:phone,date,note,status:'pending',createdAt:new Date().toISOString()}; const list=getBookings(); list.push(b); write(MK.bookings,list); const my=read('sb_my_bookings_v1',[]); my.push(b.id); localStorage.setItem('sb_my_bookings_v1',JSON.stringify(my)); alert('Booking sent! PENDING'); viewPublic(); }
+  window.addEventListener('storage',e=>{ if(overlay.classList.contains('open')&&getMe())renderDashboard(); renderMyBookings(); });
+  try{ new BroadcastChannel('sb-live').onmessage=()=>{ if(overlay.classList.contains('open')&&getMe())renderDashboard(); renderMyBookings(); }; }catch(e){}
+  window.SB_M={goHome,loginTab:renderAuth,registerTab,doLogin,doRegister,tab,saveProfile,uploadAvatar,uploadGallery,delGallery,addService,delService,setBooking,logout,viewPublic,bookService,openMerchant};
+})();
