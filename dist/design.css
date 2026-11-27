@@ -1,0 +1,133 @@
+/* Service Buddy AI v3 - Senior Redesign | Teal/Emerald, Mobile-First, No rebuild */
+:root{
+  --primary:#0D9488; --primary-dark:#0F766E; --primary-light:#CCFBF1; --mint:#ECFDF5;
+  --bg:#F8FAFC; --surface:#FFFFFF; --text:#0F172A; --muted:#64748B; --border:#E2E8F0;
+  --amber:#F59E0B; --red:#DC2626; --radius-s:8px; --radius-m:12px; --radius-l:16px; --radius-xl:20px;
+  --shadow:0 1px 3px rgba(15,23,42,.06),0 4px 12px rgba(15,23,42,.05);
+  --shadow-lg:0 10px 30px rgba(15,23,42,.08); --speed:.18s;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-8:32px; --sp-12:48px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{max-width:100%;overflow-x:hidden;padding-bottom:76px}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--primary-dark)}
+button,input,select,textarea{font:inherit}
+button{min-height:44px;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+/* Header / Nav */
+header,.header,.topbar,.navbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:12px 16px !important}
+h1{font-size:28px;line-height:1.15;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-size:20px;line-height:1.3;margin:24px 0 12px;letter-spacing:-.01em}
+h3{font-size:16px;margin:16px 0 8px}
+p{font-size:15px;color:var(--muted);margin:0 0 12px}
+/* Hero */
+.hero,.hero-section{padding:24px 16px 20px;background:var(--surface);border-bottom:1px solid var(--border)}
+.hero h1{color:var(--text)}
+.hero p{color:var(--muted);max-width:560px}
+/* Search */
+input[type="text"],input[type="search"],input[type="email"],input[type="password"],input[type="number"],input[type="tel"],input[type="date"],select,textarea{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:var(--radius-m);background:var(--surface);color:var(--text);font-size:15px}
+input::placeholder{color:#94A3B8}
+/* Buttons - Teal system, overrides orange */
+button,.btn,.cta,.book-btn,.primary-btn{background:var(--primary);color:#fff;border:0;border-radius:var(--radius-m);padding:12px 18px;font-weight:700;transition:background var(--speed),transform var(--speed)}
+button:hover,.btn:hover{filter:brightness(.96)}
+button:active{transform:scale(.98)}
+.btn-secondary,.secondary,.ghost{background:#EEF2F7;color:var(--text)}
+.btn-ghost,.ghost-btn{background:transparent;color:var(--primary-dark);border:1px solid var(--border)}
+button:disabled{opacity:.5;cursor:not-allowed}
+/* Keep merchant FAB + admin in teal */
+.sb-fab{background:var(--primary) !important;box-shadow:var(--shadow-lg) !important}
+.sb-btn.orange{background:var(--primary) !important}
+/* Categories - 2 / 3-4 / 4-6 grid */
+.categories,.category-grid,.cat-grid,.grid-categories{display:grid !important;grid-template-columns:repeat(2,1fr) !important;gap:12px !important;padding:0 16px}
+.cat,.category,.category-card,.cat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-l);padding:16px 10px;text-align:center;transition:transform var(--speed),box-shadow var(--speed);cursor:pointer;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.cat:hover,.category:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#99F6E4}
+.cat-icon,.category-icon{width:48px;height:48px;border-radius:14px;background:var(--mint);display:flex;align-items:center;justify-content:center;font-size:24px}
+/* Provider cards */
+.pro-card,.provider-card,.card,.pro{ background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-l);padding:16px;box-shadow:var(--shadow);overflow:hidden}
+.pro-card img,.provider-card img{border-radius:12px;object-fit:cover}
+.price,.starting-price{font-weight:800;color:var(--primary-dark);font-size:16px}
+.rating{color:var(--amber);font-weight:700}
+.badge,.verified{background:var(--mint);color:#065F46;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+/* Modals / Dialogs */
+.modal,.dialog,.overlay,.admin-screen{padding:16px}
+.modal-content,.dialog-content,.sb-card{background:var(--surface) !important;border-radius:var(--radius-xl) !important;box-shadow:var(--shadow-lg);max-width:560px;margin:16px auto;width:calc(100% - 32px)}
+/* PIN screen - hidden (already removed, keep hidden) */
+#adminPinScreen,.pin-screen{display:none !important}
+/* Bottom Nav - Mobile */
+.bottom-nav,.mobile-nav,.tab-bar{position:fixed;left:0;right:0;bottom:0;z-index:200;background:#fff;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:8px 8px calc(8px + env(safe-area-inset-bottom));}
+.bottom-nav button,.mobile-nav button{background:transparent;color:var(--muted);font-size:12px;min-height:56px;flex:1}
+.bottom-nav button.active,.mobile-nav button.active{color:var(--primary-dark)}
+/* Footer */
+footer,.footer{background:var(--surface);border-top:1px solid var(--border);padding:24px 16px;color:var(--muted);font-size:14px}
+/* Empty / Loading / Error */
+.empty,.empty-state{text-align:center;padding:32px 16px;color:var(--muted);background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius-l)}
+.error,.pin-error{color:var(--red);font-size:13px}
+/* Tablet */
+@media(min-width:768px){
+  h1{font-size:36px}.hero{padding:32px 24px}
+  .categories,.category-grid,.cat-grid{grid-template-columns:repeat(4,1fr) !important}
+  body{padding-bottom:0}
+  .bottom-nav,.mobile-nav{display:none}
+}
+/* Desktop */
+@media(min-width:1024px){
+  .categories,.category-grid,.cat-grid{grid-template-columns:repeat(6,1fr) !important}
+  .hero,.categories{max-width:1120px;margin:0 auto}
+}
+/* Small mobile - no overflow */
+@media(max-width:430px){
+  h1{font-size:24px} h2{font-size:18px}
+  .cat,.category{min-height:96px;padding:12px 8px}
+  button{width:100%}
+  .sb-row>*{flex:1 1 100%}
+}
+.sb-fab{display:none !important}
+
+/* FIX: Book Now hidden on mobile - bottom nav was covering it */
+body{padding-bottom:110px !important}
+#sbBottomNav,.bottom-nav,.mobile-nav{height:64px;z-index:200}
+[data-sb-book],button[onclick*="bookProvider"],button[onclick*="bookService"]{display:block !important;visibility:visible !important;position:relative !important;z-index:50 !important;margin:12px 0 90px !important;width:100% !important;min-height:52px !important}
+/* Provider profile screen needs scroll space so Book Now is not cut off */
+.profile,.provider-profile,.detail,.pro-detail{padding-bottom:130px !important}
+.sb-card{padding-bottom:20px}
+@media(max-width:430px){
+  body{padding-bottom:120px !important}
+  [data-sb-book]{position:sticky !important;bottom:76px !important;background:#0D9488 !important;box-shadow:0 8px 20px rgba(0,0,0,.25) !important}
+}
+/* HOME FIX v2 - clean layout, no overlap, no overflow */
+.home,.home-screen,#homeScreen,main{width:100%;max-width:1120px;margin:0 auto;padding:0 16px 120px !important;overflow-x:hidden}
+.hero,.hero-section,.banner{width:100%;max-width:1120px;margin:0 auto 16px !important;padding:24px 16px !important;background:#fff;border:1px solid #E2E8F0;border-radius:20px;overflow:hidden}
+.hero h1,.hero-section h1{font-size:26px !important;line-height:1.2 !important;margin:0 0 8px !important}
+.hero p,.hero-section p{font-size:15px !important;line-height:1.5 !important;margin:0 0 16px !important}
+.search,.search-bar,.search-box{display:flex !important;flex-direction:column !important;gap:10px !important;width:100% !important;margin:12px 0 16px !important}
+.search input,.search-bar input{width:100% !important}
+/* Categories - home */
+.categories,.category-grid,.cat-grid{display:grid !important;grid-template-columns:repeat(2,1fr) !important;gap:12px !important;margin:0 0 20px !important;padding:0 !important;width:100%}
+.cat,.category{width:100% !important;min-height:104px !important;padding:14px 8px !important}
+/* Featured / Providers - home */
+.pro-list,.provider-list,.featured,.recommended{display:flex !important;flex-direction:column !important;gap:12px !important;width:100% !important;margin:0 0 20px !important}
+.pro-card,.provider-card,.card{width:100% !important;max-width:100% !important;margin:0 !important;overflow:hidden}
+.pro-card img,.provider-card img{width:100% !important;max-height:180px !important;object-fit:cover}
+/* How it works / Trust - home */
+.how,.how-it-works,.trust,.cta-section{width:100% !important;padding:20px 16px !important;margin:0 0 16px !important;background:#fff;border:1px solid #E2E8F0;border-radius:16px}
+/* Remove old orange / conflicting home bg */
+.home .orange,.hero .orange{background:#0D9488 !important}
+@media(min-width:768px){
+  .hero h1{font-size:34px !important}
+  .categories,.category-grid{grid-template-columns:repeat(4,1fr) !important}
+  .search,.search-bar{flex-direction:row !important}
+  .pro-list,.provider-list{flex-direction:row !important;flex-wrap:wrap}
+  .pro-list .pro-card,.provider-list .provider-card{flex:1 1 calc(50% - 6px)}
+}
+@media(min-width:1024px){
+  .categories,.category-grid{grid-template-columns:repeat(6,1fr) !important}
+  .pro-list .pro-card,.provider-list .provider-card{flex:1 1 calc(33% - 8px)}
+}
+@media(max-width:430px){
+  .home,.home-screen{padding:0 12px 120px !important}
+  .hero{padding:20px 12px !important;border-radius:16px}
+  h1{font-size:24px !important}
+  h2{font-size:18px !important}
+  button{width:100% !important}
+}

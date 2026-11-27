@@ -1346,7 +1346,24 @@ textarea:focus-visible {
       .content { scroll-behavior: auto; }
     }
   </style>
-</head>
+<link rel="stylesheet" href="design.css"><style id="SB_NO_STATUSBAR">
+.status-bar,.phone-status,.phone-header,.notch,.statusbar,.top-status,.device-status,.mock-status{display:none !important}
+body{padding-top:0 !important;margin-top:0 !important}
+</style>
+<script id="SB_REMOVE_STATUSBAR_JS">
+(function(){
+  function rm(){
+    document.querySelectorAll('.status-bar,.phone-status,.phone-header,.notch,.statusbar,.top-status,.device-status,.mock-status').forEach(function(el){ el.remove(); });
+    // Remove any element that looks like a fake phone status bar (contains time + signal icons together)
+    document.querySelectorAll('div').forEach(function(el){
+      var t = (el.textContent||'').trim();
+      if(/^(10:52|9:41|12:00)/.test(t) && el.querySelector('svg')){ /* keep - too risky */ }
+    });
+  }
+  document.addEventListener('DOMContentLoaded', rm);
+  setTimeout(rm, 500);
+})();
+</script><style id="SB_NO_FAB">.sb-fab{display:none !important}</style></head>
 <body>
   <div class="phone">
     <div class="phone-inner" id="app">
@@ -2778,6 +2795,82 @@ textarea:focus-visible {
   }
   document.addEventListener('DOMContentLoaded', buildMenu);
   setTimeout(buildMenu, 800);
+})();
+</script><!-- SB_BOTTOM_NAV -->
+<nav class="bottom-nav" id="sbBottomNav">
+  <button onclick="try{showScreen('home')}catch(e){window.scrollTo(0,0)}">Home</button>
+  <button onclick="window.scrollTo(0,600)">Services</button>
+  <button onclick="if(window.SB_M) SB_M.viewPublic()">Bookings</button>
+  <button onclick="if(window.SB_M) SB_M.openMerchant()">Login</button>
+</nav><script id="SB_PROVIDER_BOOK">
+(function(){
+  function addBookBtn(){
+    if(!window.SB_M) return;
+    // Find profile card with "Available today" / "Available"
+    var cards = document.querySelectorAll('div');
+    cards.forEach(function(el){
+      if(el.dataset.sbBookDone) return;
+      var t = el.textContent||'';
+      if(t.indexOf('Available today')>=0 && t.indexOf('Rate')>=0 && !el.querySelector('[data-sb-book]')){
+        // Get name / category / rate from this card
+        var name = (el.querySelector('h2,h3')||{}).textContent || 'Provider';
+        // Only add once per profile screen - check parent
+        var parent = el.closest('div');
+        if(parent && !document.querySelector('[data-sb-book]')){
+          el.dataset.sbBookDone = '1';
+          var btn = document.createElement('button');
+          btn.setAttribute('data-sb-book','1');
+          btn.textContent = 'Book Now - Available';
+          btn.style.cssText = 'width:100%;margin-top:12px;background:#0D9488;color:#fff;border:0;border-radius:12px;padding:14px;font-weight:800;cursor:pointer;min-height:48px';
+          btn.onclick = function(){
+            var cat = (document.body.textContent.match(/(Carpenter|Plumber|Electrician|Cleaner|House Cleaning)/)||['Service'])[0];
+            var priceEl = Array.from(document.querySelectorAll('*')).find(function(n){ return /P[0-9]+/.test(n.textContent||'') && n.children.length===0; });
+            window.SB_M.bookProvider(name.trim(), cat, priceEl ? priceEl.textContent : 350);
+          };
+          el.appendChild(btn);
+        }
+      }
+    });
+  }
+  document.addEventListener('click', function(){ setTimeout(addBookBtn, 300); });
+  setInterval(addBookBtn, 1000);
+})();
+</script><script id="SB_BOOK_EVERY_SERVICE">
+(function(){
+  function getName(card){
+    var h = card.querySelector('h2,h3,h4,.name,.provider-name,[class*="name"]');
+    return (h ? h.textContent.trim() : 'Provider').split('\n')[0].slice(0,40);
+  }
+  function getPrice(card){
+    var m = (card.textContent||'').match(/P\s?[\d,]+/);
+    return m ? m[0] : 'P350';
+  }
+  function getCat(card){
+    var m = (card.textContent||'').match(/(Carpenter|Plumber|Electrician|Cleaner|House Cleaning|Painter|Barber|Tutor|Driver|Cook|Nanny|Gardener|Welder|Mason|AC Technician|Laundry)/i);
+    return m ? m[0] : 'Service';
+  }
+  function addBook(){
+    if(!window.SB_M) return;
+    // Every merchant / service / provider card
+    document.querySelectorAll('.pro-card,.provider-card,.card,.pro,.service-card,.merchant-card,[class*="provider"],[class*="merchant"]').forEach(function(card){
+      if(card.dataset.sbBookDone) return;
+      var txt = card.textContent||'';
+      // Only cards that look like a service/provider (has price or rating or Available)
+      if(!/P\s?[\d,]+|Available|Rating|Book/i.test(txt)) return;
+      if(card.querySelector('[data-sb-book],button[onclick*="bookService"],button[onclick*="bookProvider"]')){ card.dataset.sbBookDone='1'; return; }
+      card.dataset.sbBookDone='1';
+      var btn = document.createElement('button');
+      btn.setAttribute('data-sb-book','1');
+      btn.textContent = 'Book Now';
+      btn.style.cssText = 'width:100%;margin:12px 0 8px;background:#0D9488;color:#fff;border:0;border-radius:12px;padding:14px;font-weight:800;cursor:pointer;min-height:48px';
+      var name = getName(card), cat = getCat(card), price = getPrice(card);
+      btn.onclick = function(e){ e.stopPropagation(); window.SB_M.bookProvider(name, cat, price); };
+      card.appendChild(btn);
+    });
+  }
+  document.addEventListener('click', function(){ setTimeout(addBook, 300); });
+  setInterval(addBook, 800);
+  document.addEventListener('DOMContentLoaded', addBook);
 })();
 </script></body>
 </html>
